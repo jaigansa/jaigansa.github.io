@@ -16,7 +16,7 @@ const portfolioConfig = {
     profile: {
         name: "Jai Ganesh",
         role: "Designer & Fabricator",
-        bio: "I turn ideas into 3D models, real fabricated products, and AI-assisted apps.",
+        bio: "Independent mechanical designer and metal fabricator — building precision 3D CAD models, custom truck bodies, and practical AI-assisted web tools.",
         image: "./assets/images/profile.jpg",
         email: "mailto:jaigansa+talk@gmail.com",
         socials: [
@@ -71,15 +71,35 @@ const portfolioConfig = {
             ]
         },
         {
+            type: "project",
+            tag: "Print",
+            title: "3D Prints",
+            description: "Functional 3D printed parts, jigs and prototypes for workshop and home use.",
+            image: "./assets/images/projects/prints.webp",
+            images: [
+                "./assets/images/projects/prints.webp"
+            ]
+        },
+        {
+            type: "project",
+            tag: "CNC",
+            title: "CNC Machining",
+            description: "Precision CNC cut parts and custom fixtures for mechanical assemblies.",
+            image: "./assets/images/projects/cnc.webp",
+            images: [
+                "./assets/images/projects/cnc.webp"
+            ]
+        },
+        {
             type: "skills",
             title: "Expertise",
             skills: [
-                { name: "3D CAD & Mechanical Design", detail: "Parametric modeling & assemblies with FreeCAD" },
-                { name: "Metal Fabrication", detail: "Structural welding, sheet metal & truck body work" },
-                { name: "3D Modeling & Visualization", detail: "Product renders & visualization with Blender" },
-                { name: "Vector & Technical Graphics", detail: "Cut paths, decals & diagrams with Inkscape" },
-                { name: "Digital Illustration & Imaging", detail: "Concept sketching & photo editing with Krita & GIMP" },
-                { name: "Linux & AI-Assisted Tooling", detail: "Shell automation, workflows & web utilities" }
+                { icon: "box", name: "3D CAD & Mechanical Design", detail: "Parametric modeling & assemblies with FreeCAD" },
+                { icon: "hammer", name: "Metal Fabrication", detail: "Structural welding, sheet metal & truck body work" },
+                { icon: "layers", name: "3D Modeling & Visualization", detail: "Product renders & visualization with Blender" },
+                { icon: "pen-tool", name: "Vector & Technical Graphics", detail: "Cut paths, decals & diagrams with Inkscape" },
+                { icon: "palette", name: "Digital Illustration & Imaging", detail: "Concept sketching & photo editing with Krita & GIMP" },
+                { icon: "terminal", name: "Linux & AI-Assisted Tooling", detail: "Shell automation, workflows & web utilities" }
             ]
         },
         {
@@ -87,12 +107,6 @@ const portfolioConfig = {
             title: "Contact",
             description: "Reach me via email.",
             url: "mailto:jaigansa+talk@gmail.com"
-        },
-        {
-            type: "quote",
-            title: "Thirukkural",
-            text: "அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு.",
-            explanation: "As all letters begin with 'A', so the world begins with the Primal One. (எழுத்துக்கள் அனைத்தும் 'அ' என்ற எழுத்தை அடிப்படையாகக் கொண்டு தொடங்குகின்றன. அதுபோல இந்த உலகம் கடவுளை அடிப்படையாகக் கொண்டு இயங்குகின்றது.)"
         }
     ]
 };
