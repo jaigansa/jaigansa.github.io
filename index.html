@@ -7,7 +7,9 @@
     <title>Jai Ganesh — Designer &amp; Fabricator</title>
     <meta name="description"
         content="Portfolio of Jai Ganesh — mechanical designer and fabricator. 3D modeling with FreeCAD, metal fabrication, and AI-assisted apps.">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
+    <script>document.documentElement.classList.add('js');</script>
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
@@ -210,30 +212,128 @@
 
         /* ---------- Hero ---------- */
         .hero {
-            padding: 64px 0 8px;
+            padding: 56px 0 8px;
         }
 
-        .hero-top {
+        .hero-card {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hero-header {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            margin-bottom: 36px;
+            gap: 20px;
         }
 
         .hero-avatar {
-            width: 64px;
-            height: 64px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
             border: 2px solid var(--border);
             object-fit: cover;
+            flex-shrink: 0;
             cursor: zoom-in;
             transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
         }
 
         .hero-avatar:hover {
-            transform: scale(1.08);
+            transform: scale(1.06);
             border-color: var(--border-strong);
-            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+        }
+
+        .hero-identity {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .hero-role-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-kicker {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .hero-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .hero-status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #16a34a;
+            flex-shrink: 0;
+        }
+
+        .hero-name {
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
+            margin: 0;
+            text-wrap: balance;
+        }
+
+        .hero-bio {
+            font-size: 1.08rem;
+            line-height: 1.65;
+            color: var(--muted);
+            max-width: 58ch;
+            text-wrap: balance;
+        }
+
+        .hero-pillars {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .hero-pillar {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding-top: 4px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .hero-socials {
@@ -245,9 +345,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             border: 1px solid var(--border);
             color: var(--muted);
             transition: var(--ease);
@@ -263,38 +363,6 @@
         .hero-socials i {
             width: 17px;
             height: 17px;
-        }
-
-        .hero-kicker {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 12px;
-        }
-
-        .hero-name {
-            font-size: clamp(2.1rem, 5vw, 2.9rem);
-            font-weight: 600;
-            letter-spacing: -0.03em;
-            line-height: 1.05;
-            margin-bottom: 18px;
-            text-wrap: balance;
-        }
-
-        .hero-bio {
-            font-size: 1.08rem;
-            color: var(--muted);
-            max-width: 560px;
-            text-wrap: balance;
-        }
-
-        .hero-cta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 30px;
         }
 
         .btn {
@@ -367,22 +435,30 @@
         .work-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
+            gap: 20px;
         }
 
         .project-card {
-            display: block;
+            display: flex;
+            flex-direction: column;
             color: inherit;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: border-color var(--ease);
+        }
+
+        .project-card:hover {
+            border-color: var(--border-strong);
         }
 
         .project-media {
             position: relative;
             aspect-ratio: 16 / 10;
-            border-radius: 14px;
             overflow: hidden;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
             cursor: default;
         }
 
@@ -395,10 +471,11 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.5s ease;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .project-card:hover .project-media img {
+        .project-media.zoomable:hover img,
+        .project-media.zoomable:focus-visible img {
             transform: scale(1.04);
         }
 
@@ -406,17 +483,22 @@
             position: absolute;
             right: 10px;
             bottom: 10px;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 4px 9px;
+            padding: 5px 9px;
             border-radius: 999px;
             font-size: 0.72rem;
             font-weight: 500;
             color: #fff;
-            background: rgba(10, 10, 12, 0.55);
+            background: rgba(10, 10, 12, 0.6);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
+            transition: background-color var(--ease);
+        }
+
+        .project-media.zoomable:hover .project-count {
+            background: rgba(10, 10, 12, 0.82);
         }
 
         .project-count svg,
@@ -426,9 +508,28 @@
         }
 
         .project-body-link {
-            display: block;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 8px;
+            padding: 16px 18px 18px;
             text-decoration: none;
             color: inherit;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .project-tag {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--muted);
         }
 
         .project-body {
@@ -436,7 +537,6 @@
             align-items: baseline;
             justify-content: space-between;
             gap: 12px;
-            margin-bottom: 4px;
         }
 
         .project-title {
@@ -446,13 +546,13 @@
             transition: color var(--ease);
         }
 
-        .project-card:hover .project-title {
+        .project-body-link:hover .project-title {
             color: var(--muted);
         }
 
         .project-arrow {
             color: var(--muted);
-            opacity: 0.5;
+            opacity: 0.65;
             transition: var(--ease);
             flex-shrink: 0;
         }
@@ -463,10 +563,10 @@
             height: 15px;
         }
 
-        .project-card:hover .project-arrow {
+        .project-body-link:hover .project-arrow {
             opacity: 1;
             color: var(--text);
-            transform: translateX(2px);
+            transform: translate(2px, -2px);
         }
 
         .project-desc {
@@ -477,48 +577,37 @@
 
         /* ---------- Skills ---------- */
         .skills-list {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
         }
 
-        .skill-row {
+        .skill-card {
+            padding: 16px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface);
             display: flex;
             flex-direction: column;
-            gap: 8px;
-        }
-
-        .skill-top {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 12px;
+            gap: 4px;
         }
 
         .skill-name {
-            font-size: 0.92rem;
-            font-weight: 500;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
         }
 
-        .skill-level {
-            font-size: 0.8rem;
+        .skill-detail {
+            font-size: 0.84rem;
             color: var(--muted);
-            font-variant-numeric: tabular-nums;
+            line-height: 1.45;
         }
 
-        .skill-bar {
-            height: 6px;
-            border-radius: 999px;
-            background: var(--border);
-            overflow: hidden;
-        }
-
-        .skill-bar-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 999px;
-            background: linear-gradient(90deg, var(--border-strong), var(--primary));
-            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        @media (max-width: 640px) {
+            .skills-list {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* ---------- Contact ---------- */
@@ -654,6 +743,11 @@
         .flip-face {
             backface-visibility: hidden;
             -webkit-backface-visibility: hidden;
+        }
+
+        .flip-card.flipped .flip-front,
+        .flip-card:not(.flipped) .flip-back {
+            pointer-events: none;
         }
 
         .flip-front {
@@ -1126,21 +1220,18 @@
             }
 
             .nav-links {
-                gap: 6px;
+                gap: 12px;
             }
 
             .nav-links a {
-                padding: 10px;
-                font-size: 0;
-            }
-
-            .nav-links a .nav-label {
-                display: none;
+                padding: 6px 2px;
+                font-size: 0.78rem;
+                gap: 4px;
             }
 
             .nav-links a svg {
-                width: 20px;
-                height: 20px;
+                width: 14px;
+                height: 14px;
             }
 
             .work-grid {
@@ -1182,11 +1273,20 @@
 
         @media (max-width: 480px) {
             .hero {
-                padding-top: 48px;
+                padding-top: 40px;
+            }
+
+            .hero-header {
+                gap: 14px;
+            }
+
+            .hero-avatar {
+                width: 60px;
+                height: 60px;
             }
 
             .hero-name {
-                font-size: 2.1rem;
+                font-size: 1.95rem;
             }
 
             .contact-panel {
@@ -1250,31 +1350,6 @@
             height: 18px;
         }
 
-        /* ---------- Resume ---------- */
-        .resume-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 22px;
-            border-radius: 10px;
-            background: var(--primary);
-            color: var(--primary-inverse);
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: var(--ease);
-        }
-
-        .resume-btn:hover {
-            opacity: 0.85;
-        }
-
-        .resume-btn svg,
-        .resume-btn i {
-            width: 16px;
-            height: 16px;
-        }
-
         /* ---------- Form status ---------- */
         .form-status {
             font-size: 0.85rem;
@@ -1324,7 +1399,6 @@
                 <a href="#work" aria-label="Work"><i data-lucide="grid"></i><span class="nav-label">Work</span></a>
                 <a href="#skills" aria-label="Skills"><i data-lucide="wrench"></i><span class="nav-label">Skills</span></a>
                 <a href="#contact" aria-label="Contact"><i data-lucide="mail"></i><span class="nav-label">Contact</span></a>
-                <a href="#resume" aria-label="Resume"><i data-lucide="file-text"></i><span class="nav-label">Resume</span></a>
             </nav>
         </div>
     </header>
@@ -1363,15 +1437,6 @@
                 <div class="reveal" id="contact-panel"></div>
             </section>
 
-            <!-- Resume -->
-            <section id="resume">
-                <div class="section-head reveal">
-                    <h2>Resume</h2>
-                    <span class="rule"></span>
-                </div>
-                <div class="reveal" id="resume-content"></div>
-            </section>
-
             <!-- Quote -->
             <section id="quote-section" class="reveal"></section>
 
@@ -1390,7 +1455,7 @@
             <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous photo">
                 <i data-lucide="chevron-left"></i>
             </button>
-            <img src="" alt="Project photo" class="lightbox-img" id="lightbox-img">
+            <img alt="Project photo" class="lightbox-img" id="lightbox-img">
             <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next photo">
                 <i data-lucide="chevron-right"></i>
             </button>
@@ -1403,7 +1468,7 @@
         <div class="avatar-stage">
             <div class="avatar-popup-wrap">
                 <span class="avatar-popup-ring"></span>
-                <img src="" alt="" class="avatar-popup-img" id="avatar-popup-img">
+                <img alt="" class="avatar-popup-img" id="avatar-popup-img">
             </div>
             <p class="avatar-popup-name" id="avatar-popup-name"></p>
             <p class="avatar-popup-role" id="avatar-popup-role"></p>
@@ -1424,8 +1489,6 @@
     <script src="data.js" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            document.documentElement.classList.add('js');
-
             const heroSection = document.getElementById('hero-section');
             const workGrid = document.getElementById('work-grid');
             const workCount = document.getElementById('work-count');
@@ -1453,16 +1516,36 @@
                     </div>` : '';
 
                 heroSection.innerHTML = `
-                    <div class="hero-top">
-                        ${avatarHtml}
-                        ${socialsHtml}
-                    </div>
-                    <p class="hero-kicker">${profile.role || 'Designer &amp; Fabricator'}</p>
-                    <h1 class="hero-name">${profile.name || ''}</h1>
-                    <p class="hero-bio">${profile.bio || ''}</p>
-                    <div class="hero-cta">
-                        <a href="#work" class="btn btn-primary">View my work</a>
-                        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+                    <div class="hero-card">
+                        <div class="hero-header">
+                            ${avatarHtml}
+                            <div class="hero-identity">
+                                <div class="hero-role-row">
+                                    <p class="hero-kicker">${profile.role || 'Designer &amp; Fabricator'}</p>
+                                    <span class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span>Self-Employed</span>
+                                </div>
+                                <h1 class="hero-name">${profile.name || ''}</h1>
+                            </div>
+                        </div>
+                        <p class="hero-bio">${profile.bio || ''}</p>
+                        <div class="hero-pillars" aria-label="Core focus areas">
+                            <span class="hero-pillar">3D CAD &amp; FreeCAD</span>
+                            <span class="hero-pillar">Metal Fabrication</span>
+                            <span class="hero-pillar">AI-Assisted Apps</span>
+                        </div>
+                        <div class="hero-actions">
+                            <div class="hero-cta">
+                                <a href="#work" class="btn btn-primary">
+                                    <span>View my work</span>
+                                    <i data-lucide="arrow-down"></i>
+                                </a>
+                                <a href="#contact" class="btn btn-ghost">
+                                    <i data-lucide="mail"></i>
+                                    <span>Get in touch</span>
+                                </a>
+                            </div>
+                            ${socialsHtml}
+                        </div>
                     </div>
                 `;
             }
@@ -1481,22 +1564,38 @@
                         <span class="project-count">
                             <i data-lucide="image"></i>
                             ${gallery.length}
-                        </span>` : '';
+                        </span>` : (gallery.length === 1 ? `
+                        <span class="project-count">
+                            <i data-lucide="maximize-2"></i>
+                            Preview
+                        </span>` : '');
+
+                    const zoomAttrs = gallery.length > 0
+                        ? `tabindex="0" role="button" aria-label="View ${card.title} photo${gallery.length > 1 ? 's' : ''}"`
+                        : '';
+
+                    const hasUrl = Boolean(card.url);
+                    const arrowHtml = hasUrl ? `<span class="project-arrow"><i data-lucide="arrow-up-right"></i></span>` : '';
+                    const bodyContent = `
+                        ${card.tag ? `<div class="project-meta"><span class="project-tag">${card.tag}</span>${arrowHtml}</div>` : ''}
+                        <div class="project-body">
+                            <h3 class="project-title">${card.title}</h3>
+                            ${!card.tag ? arrowHtml : ''}
+                        </div>
+                        <p class="project-desc">${card.description}</p>
+                    `;
+                    const bodyHtml = hasUrl
+                        ? `<a href="${card.url}" target="_blank" rel="noopener" class="project-body-link">${bodyContent}</a>`
+                        : `<div class="project-body-link">${bodyContent}</div>`;
 
                     return `
-                        <div class="project-card">
-                            <div class="project-media ${gallery.length > 0 ? 'zoomable' : ''}" data-gallery='${JSON.stringify(gallery)}'>
+                        <article class="project-card">
+                            <div class="project-media ${gallery.length > 0 ? 'zoomable' : ''}" data-gallery='${JSON.stringify(gallery)}' data-title="${card.title}" ${zoomAttrs}>
                                 <img src="${card.image}" alt="${card.title}" loading="lazy">
                                 ${countBadge}
                             </div>
-                            <a href="${card.url}" target="_blank" rel="noopener" class="project-body-link">
-                                <div class="project-body">
-                                    <h3 class="project-title">${card.title}</h3>
-                                    <span class="project-arrow"><i data-lucide="arrow-up-right"></i></span>
-                                </div>
-                                <p class="project-desc">${card.description}</p>
-                            </a>
-                        </div>
+                            ${bodyHtml}
+                        </article>
                     `;
                 }).join('');
             }
@@ -1508,35 +1607,11 @@
                 if (!skillsCard || !skillsCard.skills) return;
 
                 skillsTags.innerHTML = skillsCard.skills.map(s => `
-                    <div class="skill-row" data-level="${s.level}">
-                        <div class="skill-top">
-                            <span class="skill-name">${s.name}</span>
-                            <span class="skill-level">${s.level}%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-bar-fill"></div>
-                        </div>
+                    <div class="skill-card">
+                        <span class="skill-name">${s.name}</span>
+                        ${s.detail ? `<span class="skill-detail">${s.detail}</span>` : ''}
                     </div>
                 `).join('');
-
-                const fills = () => skillsTags.querySelectorAll('.skill-row').forEach(row => {
-                    const fill = row.querySelector('.skill-bar-fill');
-                    if (fill) fill.style.width = row.dataset.level + '%';
-                });
-
-                if ('IntersectionObserver' in window) {
-                    const io = new IntersectionObserver((entries) => {
-                        entries.forEach(entry => {
-                            if (entry.isIntersecting) {
-                                fills();
-                                io.disconnect();
-                            }
-                        });
-                    }, { threshold: 0.2 });
-                    io.observe(skillsTags);
-                } else {
-                    fills();
-                }
             }
 
             /* ---------- Contact ---------- */
@@ -1592,7 +1667,7 @@
                                 </div>
                             </div>
 
-                            <div class="flip-face flip-back">
+                            <div class="flip-face flip-back" aria-hidden="true" inert>
                                 <div class="visit-card">
                                     <div class="visit-main">
                                         <div class="visit-head">
@@ -1637,19 +1712,26 @@
                 }
 
                 const flipCard = document.getElementById('flip-card');
+                const flipFront = flipCard ? flipCard.querySelector('.flip-front') : null;
+                const flipBack = flipCard ? flipCard.querySelector('.flip-back') : null;
                 const flipFrontBtn = document.getElementById('flip-front-btn');
                 const flipBackBtn = document.getElementById('flip-back-btn');
-                if (flipCard && flipFrontBtn) {
-                    flipFrontBtn.addEventListener('click', () => {
-                        flipCard.classList.add('flipped');
-                        flipCard.setAttribute('aria-label', 'Business card');
-                    });
+                function setFlipped(isFlipped) {
+                    if (!flipCard || !flipFront || !flipBack) return;
+                    flipCard.classList.toggle('flipped', isFlipped);
+                    flipFront.toggleAttribute('inert', isFlipped);
+                    flipFront.setAttribute('aria-hidden', String(isFlipped));
+                    flipBack.toggleAttribute('inert', !isFlipped);
+                    flipBack.setAttribute('aria-hidden', String(!isFlipped));
+                    flipCard.setAttribute('aria-label', isFlipped ? 'Business card' : 'Contact form');
+                    if (isFlipped && flipBackBtn) flipBackBtn.focus();
+                    if (!isFlipped && flipFrontBtn) flipFrontBtn.focus();
                 }
-                if (flipCard && flipBackBtn) {
-                    flipBackBtn.addEventListener('click', () => {
-                        flipCard.classList.remove('flipped');
-                        flipCard.setAttribute('aria-label', 'Contact form');
-                    });
+                if (flipFrontBtn) {
+                    flipFrontBtn.addEventListener('click', () => setFlipped(true));
+                }
+                if (flipBackBtn) {
+                    flipBackBtn.addEventListener('click', () => setFlipped(false));
                 }
 
                 const form = document.getElementById('contact-form');
@@ -1700,6 +1782,11 @@
                                 btn.querySelector('span').textContent = 'Send Message';
                             }
                         } else if (email.startsWith('mailto:')) {
+                            const status = form.querySelector('.form-status');
+                            if (status) {
+                                status.className = 'form-status success';
+                                status.textContent = 'Opening your email client\u2026';
+                            }
                             const subject = encodeURIComponent(`Portfolio message from ${payload.name}`);
                             const body = encodeURIComponent(
                                 `Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`
@@ -1718,7 +1805,7 @@
 
                 const sourceHtml = quote.url
                     ? `<a href="${quote.url}" target="_blank" rel="noopener" class="quote-source">${quote.title || 'Source'}</a>`
-                    : '';
+                    : (quote.title ? `<span class="quote-source">${quote.title}</span>` : '');
 
                 quoteSection.innerHTML = `
                     <div class="quote-block">
@@ -1734,16 +1821,13 @@
                 if (!siteFooter) return;
                 const year = new Date().getFullYear();
 
-                const socialsHtml = (profile.socials && profile.socials.length > 0) ? `
-                    <div class="footer-socials">
-                        ${profile.socials.map(s => `
-                            <a href="${s.url}" target="_blank" rel="noopener">${s.label || s.icon}</a>
-                        `).join('')}
-                    </div>` : '';
-
                 siteFooter.innerHTML = `
                     <div class="footer-text">&copy; ${year} ${profile.name || ''}. All rights reserved.</div>
-                    ${socialsHtml}
+                    <div class="footer-socials">
+                        <a href="#work">Work</a>
+                        <a href="#skills">Skills</a>
+                        <a href="#contact">Contact</a>
+                    </div>
                 `;
             }
 
@@ -1757,18 +1841,28 @@
 
             let gallery = [];
             let galleryIndex = 0;
+            let lastFocusedEl = null;
 
-            function openLightbox(imgs, index) {
+            function openLightbox(imgs, index, title) {
+                lastFocusedEl = document.activeElement;
                 gallery = imgs;
                 galleryIndex = index;
                 lightboxImg.src = gallery[galleryIndex];
+                lightboxImg.alt = title ? `${title} photo` : 'Project photo';
                 lightboxCount.textContent = `${galleryIndex + 1} / ${gallery.length}`;
+                lightboxPrev.hidden = gallery.length <= 1;
+                lightboxNext.hidden = gallery.length <= 1;
                 lightbox.classList.add('active');
+                lightboxClose.focus();
             }
 
             function closeLightbox() {
                 lightbox.classList.remove('active');
-                setTimeout(() => { lightboxImg.src = ''; }, 250);
+                setTimeout(() => { lightboxImg.removeAttribute('src'); }, 250);
+                if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+                    lastFocusedEl.focus();
+                    lastFocusedEl = null;
+                }
             }
 
             function stepLightbox(dir) {
@@ -1777,15 +1871,25 @@
                 lightboxCount.textContent = `${galleryIndex + 1} / ${gallery.length}`;
             }
 
+            function handleMediaOpen(media) {
+                if (!media) return false;
+                const imgs = JSON.parse(media.getAttribute('data-gallery') || '[]');
+                if (imgs.length > 0) {
+                    openLightbox(imgs, 0, media.getAttribute('data-title') || '');
+                    return true;
+                }
+                return false;
+            }
+
             document.addEventListener('click', (e) => {
                 const media = e.target.closest('.project-media[data-gallery]');
-                if (media) {
-                    const imgs = JSON.parse(media.getAttribute('data-gallery') || '[]');
-                    if (imgs.length > 0) {
-                        e.preventDefault();
-                        openLightbox(imgs, 0);
-                    }
-                }
+                if (handleMediaOpen(media)) e.preventDefault();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                const media = e.target.closest('.project-media.zoomable[data-gallery]');
+                if (handleMediaOpen(media)) e.preventDefault();
             });
 
             lightboxClose.addEventListener('click', closeLightbox);
@@ -1804,22 +1908,38 @@
             const avatarClose = document.getElementById('avatar-close');
 
             function openAvatarPopup() {
+                lastFocusedEl = document.activeElement;
                 const avatar = document.querySelector('.hero-avatar');
                 const name = document.querySelector('.hero-name');
                 const role = document.querySelector('.hero-kicker');
-                avatarImg.src = avatar ? avatar.src : '';
+                if (avatar && avatar.src) {
+                    avatarImg.src = avatar.src;
+                    avatarImg.alt = name ? name.textContent : 'Profile photo';
+                }
                 avatarName.textContent = name ? name.textContent : '';
                 avatarRole.textContent = role ? role.textContent : '';
                 avatarOverlay.classList.add('active');
+                avatarClose.focus();
             }
 
             function closeAvatarPopup() {
                 avatarOverlay.classList.remove('active');
-                setTimeout(() => { avatarImg.src = ''; }, 250);
+                setTimeout(() => { avatarImg.removeAttribute('src'); }, 250);
+                if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+                    lastFocusedEl.focus();
+                    lastFocusedEl = null;
+                }
             }
 
             document.addEventListener('click', (e) => {
                 if (e.target.closest('.hero-avatar')) openAvatarPopup();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.hero-avatar')) {
+                    e.preventDefault();
+                    openAvatarPopup();
+                }
             });
 
             avatarClose.addEventListener('click', closeAvatarPopup);
@@ -1836,18 +1956,6 @@
                 }
                 if (avatarOverlay.classList.contains('active') && e.key === 'Escape') closeAvatarPopup();
             });
-
-            /* ---------- Resume ---------- */
-            function renderResume(profile) {
-                const el = document.getElementById('resume-content');
-                if (!el || !profile || !profile.resume || !profile.resume.url) return;
-                el.innerHTML = `
-                    <a class="resume-btn" href="${profile.resume.url}" download>
-                        <i data-lucide="download"></i>
-                        ${profile.resume.label || 'Download Resume'}
-                    </a>
-                `;
-            }
 
             /* ---------- Scroll reveal ---------- */
             function initReveal() {
@@ -1870,7 +1978,7 @@
             /* ---------- Scrollspy ---------- */
             function initScrollspy() {
                 const navLinks = document.querySelectorAll('.nav-links a');
-                const targets = ['work', 'skills', 'resume', 'contact'];
+                const targets = ['work', 'skills', 'contact'];
                 if (!('IntersectionObserver' in window)) return;
 
                 const io = new IntersectionObserver((entries) => {
@@ -1915,7 +2023,6 @@
                 renderSkills(links);
                 renderContact(profile, links);
                 renderQuote(links);
-                renderResume(profile);
                 renderFooter(profile);
 
                 if (window.lucide) lucide.createIcons();
