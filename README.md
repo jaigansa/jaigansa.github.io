@@ -27,7 +27,7 @@ const portfolioConfig = {
         name: "Jai Ganesh",
         role: "Designer & Fabricator",
         bio: "...",
-        image: "./assets/images/profile.jpg"
+        image: "./assets/images/profile.webp"
     },
     projects: [
         {
@@ -59,7 +59,7 @@ Add `robots.txt` and `sitemap.xml` if you host under the default `https://jaigan
 ├── manifest.json         # PWA manifest
 └── assets/
     ├── images/
-    │   ├── profile.jpg
+    │   ├── profile.webp
     │   └── projects/     # project cover photos
     └── lib/              # third-party libraries (icon.js loader)
 ```

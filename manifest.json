@@ -9,9 +9,9 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "./assets/images/profile.jpg",
+      "src": "./assets/images/profile.webp",
       "sizes": "1152x1152",
-      "type": "image/jpeg",
+      "type": "image/webp",
       "purpose": "any maskable"
     }
   ]

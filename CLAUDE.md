@@ -26,7 +26,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 ### 4. Architecture (Do Not Change)
 - `index.html` — single file, inline CSS, inline vanilla JS. No framework, no build step.
 - `data.js` — single config source (`portfolioConfig`). All content lives here.
-- `assets/` — local only: Inter font, Lucide icons, project images, profile.jpg.
+- `assets/` — local only: Inter font, Lucide icons, project images, profile.webp.
 - No external CDNs. No npm install. No Tailwind. No React.
 
 ### 5. Orbit Navigation Hub
