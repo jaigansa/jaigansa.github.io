@@ -1,72 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jai Ganesh — Designer &amp; Fabricator</title>
-    <meta name="description"
-        content="Portfolio of Jai Ganesh — mechanical designer and fabricator. 3D modeling with FreeCAD, metal fabrication, and AI-assisted apps.">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
-
-    <!-- Open Graph / social sharing -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Jai Ganesh — Designer & Fabricator">
-    <meta property="og:description"
-        content="Mechanical design, metal fabrication, and AI-assisted apps. Explore my work.">
-    <meta property="og:image" content="https://jaigansa.github.io/assets/images/profile.jpg">
-    <meta property="og:url" content="https://jaigansa.github.io/">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Jai Ganesh — Designer & Fabricator">
-    <meta name="twitter:description" content="Mechanical design, metal fabrication, and AI-assisted apps.">
-    <meta name="twitter:image" content="https://jaigansa.github.io/assets/images/profile.jpg">
-
     <link rel="icon" type="image/jpeg" href="./assets/images/profile.jpg">
-
     <link rel="preload" href="assets/fonts/inter/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/inter/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/inter/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Person",
-            "name": "Jai Ganesh",
-            "url": "https://jaigansa.github.io",
-            "image": "https://jaigansa.github.io/assets/images/profile.jpg",
-            "sameAs": [
-                "https://github.com/jaigansa",
-                "https://x.com/jaigansa"
-            ]
-        }
-    </script>
-
     <style>
         @font-face {
             font-family: 'Inter';
             src: url('./assets/fonts/inter/Inter-Regular.woff2') format('woff2');
-            font-weight: 400;
-            font-style: normal;
-            font-display: swap;
+            font-weight: 400; font-style: normal; font-display: swap;
         }
-
         @font-face {
             font-family: 'Inter';
             src: url('./assets/fonts/inter/Inter-Medium.woff2') format('woff2');
-            font-weight: 500;
-            font-style: normal;
-            font-display: swap;
+            font-weight: 500; font-style: normal; font-display: swap;
         }
-
         @font-face {
             font-family: 'Inter';
             src: url('./assets/fonts/inter/Inter-SemiBold.woff2') format('woff2');
-            font-weight: 600;
-            font-style: normal;
-            font-display: swap;
+            font-weight: 600; font-style: normal; font-display: swap;
         }
-
         :root {
             --bg: #ffffff;
             --surface: #f7f7f8;
@@ -74,7 +33,6 @@
             --border-strong: #d4d4da;
             --text: #17171a;
             --muted: #6b7280;
-            --faint: #9ca3af;
             --primary: #17171a;
             --primary-inverse: #ffffff;
             --ease: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
@@ -83,7 +41,6 @@
             --orbit-r: clamp(122px, 22.5vmin, 206px);
             color-scheme: light dark;
         }
-
         @media (prefers-color-scheme: dark) {
             :root {
                 --bg: #0d0d0f;
@@ -92,796 +49,290 @@
                 --border-strong: #3a3a42;
                 --text: #ededf0;
                 --muted: #9d9da6;
-                --faint: #6b6b74;
                 --primary: #ededf0;
                 --primary-inverse: #0d0d0f;
             }
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html,
-        body {
-            height: 100%;
-            overflow: hidden;
-            color-scheme: light dark;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; overflow: hidden; color-scheme: light dark; }
         body {
             background: var(--bg);
             color: var(--text);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            font-size: 16px;
-            line-height: 1.5;
+            font-size: 16px; line-height: 1.5;
             -webkit-font-smoothing: antialiased;
-            text-rendering: optimizeLegibility;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            height: 100svh;
+            display: flex; flex-direction: column; height: 100svh;
             background-image: radial-gradient(var(--border) 1px, transparent 1px);
             background-size: 28px 28px;
         }
-
-        ::selection {
-            background: var(--primary);
-            color: var(--primary-inverse);
+        ::selection { background: var(--primary); color: var(--primary-inverse); }
+        a:focus-visible, button:focus-visible, [tabindex="0"]:focus-visible {
+            outline: 2px solid var(--primary); outline-offset: 3px;
         }
-
-        a:focus-visible,
-        button:focus-visible,
-        [tabindex="0"]:focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 3px;
-        }
-
-        /* Remove mobile tap highlight (blue flash on touch) */
         a, button, [role="button"], [tabindex="0"] {
             -webkit-tap-highlight-color: transparent;
-            tap-highlight-color: transparent;
         }
-
-        /* ---------- Top Bar ---------- */
+        /* Top Bar */
         .topbar {
             flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            max-width: 960px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 16px 24px 8px;
-            z-index: 10;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 16px; max-width: 960px; width: 100%;
+            margin: 0 auto; padding: 16px 24px 8px; z-index: 10;
         }
-
-        .brand {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
+        .brand { display: flex; flex-direction: column; gap: 2px; }
         .brand-name {
             font-size: clamp(1rem, 2.2vw, 1.15rem);
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: var(--text);
+            font-weight: 600; letter-spacing: -0.02em; color: var(--text);
         }
-
         .brand-role {
-            font-size: 0.78rem;
-            color: var(--muted);
+            font-size: 0.78rem; color: var(--muted);
         }
-
         .status-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 6px 12px;
-            border-radius: 999px;
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 6px 12px; border-radius: 999px;
             border: 1px solid var(--border);
             background: var(--surface);
-            font-size: 0.74rem;
-            font-weight: 500;
-            color: var(--muted);
+            font-size: 0.74rem; font-weight: 500; color: var(--muted);
             white-space: nowrap;
         }
-
         .status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #16a34a;
-            flex-shrink: 0;
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #16a34a; flex-shrink: 0;
         }
-
-        /* ---------- Orbital Hub Stage ---------- */
+        /* Orbit System */
         .stage {
-            flex: 1;
-            min-height: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px 16px;
-            position: relative;
+            flex: 1; min-height: 0;
+            display: flex; align-items: center; justify-content: center;
+            padding: 8px 16px; position: relative;
         }
-
         .orbit-system {
             position: relative;
             width: calc(var(--orbit-r) * 2 + var(--node-size));
             height: calc(var(--orbit-r) * 2 + var(--node-size));
-            max-width: 100%;
-            max-height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            max-width: 100%; max-height: 100%;
+            display: flex; align-items: center; justify-content: center;
         }
-
         .orbit-ring {
             position: absolute;
             width: calc(var(--orbit-r) * 2);
             height: calc(var(--orbit-r) * 2);
             border-radius: 50%;
             border: 1px dashed var(--border-strong);
-            pointer-events: none;
-            opacity: 0.8;
+            pointer-events: none; opacity: 0.8;
+            animation: orbit-ring-spin 24s linear infinite;
         }
-
-        /* Center Core Circle */
         .core-circle {
-            position: relative;
-            z-index: 3;
-            width: var(--core-size);
-            height: var(--core-size);
+            position: relative; z-index: 3;
+            width: var(--core-size); height: var(--core-size);
             border-radius: 50%;
             border: 3px solid var(--border-strong);
             background: var(--surface);
-            padding: 0;
-            cursor: pointer;
-            overflow: hidden;
+            cursor: pointer; overflow: hidden;
             box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+            animation: core-breathe 5s ease-in-out infinite;
         }
-
         .core-circle:hover {
-            transform: scale(1.03);
-            border-color: var(--primary);
-            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.16);
+            transform: scale(1.03); border-color: var(--primary);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.16); animation: none;
         }
-
-        .core-circle img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        /* 3 Satellite Circles */
-        .node-circle[hidden] {
-            display: none;
-        }
-
-        .node-circle[hidden] .node-dots {
-            animation: none;
-            display: none;
-        }
-
+        .core-circle.home-return { transform: scale(1.05); transition: transform 220ms var(--ease); animation: none; }
+        .core-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        /* Satellites */
+        .node-circle[hidden] { display: none; }
         .node-circle {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: var(--node-size);
-            height: var(--node-size);
+            position: absolute; top: 50%; left: 50%;
+            width: var(--node-size); height: var(--node-size);
             margin-top: calc(var(--node-size) / -2);
             margin-left: calc(var(--node-size) / -2);
             border-radius: 50%;
             border: 1px solid var(--border-strong);
-            background: var(--bg);
-            color: var(--text);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            padding: 8px;
-            cursor: pointer;
-            z-index: 4;
+            background: var(--bg); color: var(--text);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 4px; padding: 8px; cursor: pointer; z-index: 4;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
-            transition: transform var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
-            transform: rotate(var(--angle)) translate(var(--orbit-r)) rotate(calc(var(--angle) * -1));
+            transition: opacity 0.7s var(--ease), transform 0.7s var(--ease),
+                background-color 0.7s var(--ease), border-color 0.7s var(--ease), box-shadow 0.7s var(--ease);
+            transform: rotate(var(--angle)) translate(0) rotate(calc(var(--angle) * -1)) scale(0);
+            opacity: 0;
         }
-
-        .node-circle:hover,
-        .node-circle:focus-visible {
-            background: var(--primary);
-            color: var(--primary-inverse);
+        body.hub-loaded .node-circle {
+            opacity: 1;
+            transform: rotate(var(--angle)) translate(var(--orbit-r)) rotate(calc(var(--angle) * -1)) scale(1);
+        }
+        .node-circle:hover, .node-circle:focus-visible {
+            background: var(--primary); color: var(--primary-inverse);
             border-color: var(--primary);
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
             transform: rotate(var(--angle)) translate(var(--orbit-r)) rotate(calc(var(--angle) * -1)) scale(1.07);
         }
-
-        .node-circle svg,
-        .node-circle i {
-            width: clamp(18px, 3vmin, 22px);
-            height: clamp(18px, 3vmin, 22px);
-            flex-shrink: 0;
-            position: relative;
-            z-index: 1;
+        .node-circle svg, .node-circle i {
+            width: 24px; height: 24px;
+            flex-shrink: 0; position: relative; z-index: 1;
         }
-
+        .orbit-circle svg, .orbit-circle i {
+            width: 24px; height: 24px;
+            flex-shrink: 0; position: relative; z-index: 1;
+        }
         .node-dots {
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            pointer-events: none;
+            position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
             animation: node-dots-spin 14s linear infinite;
         }
-
         .node-dot {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 6px;
-            height: 6px;
-            margin-top: -3px;
-            margin-left: -3px;
-            border-radius: 50%;
-            background: var(--text);
-            opacity: 0.6;
+            position: absolute; top: 50%; left: 50%;
+            width: 6px; height: 6px; margin-top: -3px; margin-left: -3px;
+            border-radius: 50%; background: var(--text); opacity: 0.6;
             transform: rotate(var(--dot-offset, 0deg)) translateY(calc(var(--node-size) / 2));
         }
-
-        /* Dots on orbit mode circles (skills & social) */
-        .orbit-circle[hidden] .orbit-dots {
-            animation: none;
-            display: none;
+        @keyframes node-dots-spin { to { transform: rotate(360deg); } }
+        @keyframes orbit-ring-spin { to { transform: rotate(360deg); } }
+        @keyframes core-breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
         }
-
-        .orbit-dots {
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: node-dots-spin 14s linear infinite;
-        }
-
-        .orbit-dot {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 5px;
-            height: 5px;
-            margin-top: -2.5px;
-            margin-left: -2.5px;
-            border-radius: 50%;
-            background: var(--text);
-            opacity: 0.6;
-            transform: rotate(var(--dot-offset, 0deg)) translateY(calc(var(--node-size) / 2));
-        }
-
-        @keyframes node-dots-spin {
-            to { transform: rotate(360deg); }
-        }
-
         .node-work { --angle: 210deg; }
         .node-skills { --angle: 330deg; }
         .node-social { --angle: 90deg; }
-
-        /* ---------- Work Orbit Mode ---------- */
+        /* Orbit Mode Wraps */
         .work-orbit-wrap {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: var(--node-size);
-            height: var(--node-size);
+            position: absolute; top: 50%; left: 50%;
+            width: var(--node-size); height: var(--node-size);
             margin-top: calc(var(--node-size) / -2);
             margin-left: calc(var(--node-size) / -2);
             z-index: 4;
-            transform: rotate(var(--angle)) translate(var(--orbit-r)) rotate(calc(var(--angle) * -1));
+            transform: scale(0.8) rotate(var(--angle)) translate(var(--orbit-r)) rotate(calc(var(--angle) * -1));
+            opacity: 0;
+            transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
         }
-
-        /* ---------- Shared Orbit Circle Buttons ---------- */
+        .work-orbit-wrap.pop-in {
+            opacity: 1;
+            transform: scale(1) rotate(var(--angle)) translate(var(--orbit-r)) rotate(calc(var(--angle) * -1));
+        }
+        /* Shared Orbit Circle */
         .orbit-circle {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
+            width: 100%; height: 100%; border-radius: 50%;
             border: 1px solid var(--border-strong);
-            background: var(--bg);
-            color: var(--text);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            padding: 0;
+            background: var(--bg); color: var(--text);
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+            cursor: pointer; padding: 0;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
             transition: transform var(--ease), background-color var(--ease), color var(--ease), border-color var(--ease), box-shadow var(--ease);
         }
-
-        .orbit-circle:hover,
-        .orbit-circle:focus-visible,
-        .orbit-circle.active {
+        .orbit-circle:hover, .orbit-circle:focus-visible, .orbit-circle.active {
             transform: scale(1.08);
-            background: var(--primary);
-            color: var(--primary-inverse);
+            background: var(--primary); color: var(--primary-inverse);
             border-color: var(--primary);
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
         }
-
-        .orbit-circle img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+        .orbit-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .orbit-circle.active::after {
+            content: ''; position: absolute; inset: -3px; border-radius: 50%;
+            border: 1px solid var(--primary); opacity: 0;
+            animation: skill-pulse 0.7s ease-out forwards; pointer-events: none;
         }
-
-        /* ---------- Skill Orbit Mode ---------- */
-
-        /* ---------- Bottom Bar ---------- */
-        .bottombar {
-            flex-shrink: 0;
-            max-width: 720px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 6px 24px 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            gap: 8px;
-            z-index: 10;
+        @keyframes skill-pulse { to { transform: scale(1.35); opacity: 0; } }
+        .orbit-circle.project-media:hover {
+            transform: scale(1.12); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
         }
-
-        .hero-bio {
-            font-size: clamp(0.82rem, 1.9vw, 0.95rem);
-            color: var(--muted);
-            max-width: 56ch;
-            line-height: 1.45;
-            text-wrap: balance;
-        }
-
-        /* ---------- Inline Stage Subview (replaces modal) ---------- */
+        /* Stage Subview */
         .stage-subview {
-            width: 100%;
-            max-width: 720px;
-            max-height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            overflow-y: auto;
-            padding: 8px 4px;
+            width: 100%; max-width: 720px; max-height: 100%;
+            display: flex; flex-direction: column; align-items: center;
+            gap: 16px; overflow-y: auto; padding: 8px 4px;
         }
-
-        .stage-subview[hidden] {
-            display: none;
-        }
-
-        .orbit-system[hidden] {
-            display: none;
-        }
-
+        .stage-subview[hidden] { display: none; }
+        .orbit-system[hidden] { display: none; }
         .subview-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            gap: 12px;
+            display: flex; align-items: center; justify-content: space-between;
+            width: 100%; gap: 12px;
         }
-
         .subview-back {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 999px;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 12px; border-radius: 999px;
             border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.78rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: var(--ease);
+            background: var(--surface); color: var(--text);
+            font-family: inherit; font-size: 0.78rem; font-weight: 500;
+            cursor: pointer; transition: var(--ease);
         }
-
         .subview-back:hover {
-            border-color: var(--primary);
-            background: var(--primary);
+            border-color: var(--primary); background: var(--primary);
             color: var(--primary-inverse);
         }
-
-        .subview-back svg,
-        .subview-back i {
-            width: 14px;
-            height: 14px;
-        }
-
+        .subview-back svg, .subview-back i { width: 14px; height: 14px; }
         .subview-title {
-            font-size: 1rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
+            font-size: 1rem; font-weight: 600; letter-spacing: -0.01em;
         }
-
         .subview-count {
-            font-size: 0.76rem;
-            color: var(--muted);
+            font-size: 0.76rem; color: var(--muted);
         }
-
-        .subview-content {
-            width: 100%;
-        }
-
-        /* ---------- Contact & Flip Card inside Modal ---------- */
-        .flip-card {
-            perspective: 1400px;
-        }
-
-        .flip-inner {
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .flip-card.flipped .flip-inner {
-            transform: rotateY(180deg);
-        }
-
-        .flip-face {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-
-        .flip-card.flipped .flip-front,
-        .flip-card:not(.flipped) .flip-back {
-            pointer-events: none;
-        }
-
-        .flip-front {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .flip-back {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            transform: rotateY(180deg);
-        }
-
-        .contact-panel {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 18px;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px;
-            background: var(--surface);
-        }
-
-        .contact-heading {
-            font-size: 1.15rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            margin-bottom: 4px;
-        }
-
-        .contact-blurb {
-            font-size: 0.86rem;
-            color: var(--muted);
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .form-field {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .form-field label {
-            font-size: 0.78rem;
-            font-weight: 600;
-        }
-
-        .form-field input,
-        .form-field textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.9rem;
-            resize: vertical;
-        }
-
-        .form-field textarea {
-            min-height: 92px;
-        }
-
-        .form-field input:focus,
-        .form-field textarea:focus {
-            outline: none;
-            border-color: var(--border-strong);
-            box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 8%, transparent);
-        }
-
-        .form-submit {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px;
-            border-radius: 10px;
-            border: none;
-            background: var(--primary);
-            color: var(--primary-inverse);
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--ease);
-        }
-
-        .form-submit:hover {
-            opacity: 0.86;
-        }
-
-        .form-submit svg,
-        .form-submit i {
-            width: 16px;
-            height: 16px;
-        }
-
-        .form-status {
-            font-size: 0.82rem;
-            font-weight: 500;
-            min-height: 18px;
-            text-align: center;
-        }
-
-        .form-status.success { color: #16a34a; }
-        .form-status.error { color: #dc2626; }
-
-        .flip-footer {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 12px;
-        }
-
-        .flip-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 7px 12px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.78rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: var(--ease);
-        }
-
-        .flip-btn:hover {
-            border-color: var(--border-strong);
-        }
-
-        .flip-btn svg,
-        .flip-btn i {
-            width: 14px;
-            height: 14px;
-        }
-
-        .visit-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            gap: 16px;
-            flex: 1;
-        }
-
-        .visit-avatar {
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--border);
-        }
-
-        .visit-name {
-            font-size: 1.15rem;
-            font-weight: 600;
-        }
-
-        .visit-role {
-            font-size: 0.84rem;
-            color: var(--muted);
-        }
-
-        .visit-email {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            color: var(--text);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 500;
-        }
-
-        .visit-email svg,
-        .visit-email i {
-            width: 15px;
-            height: 15px;
-        }
-
-        .visit-socials {
-            display: flex;
-            gap: 8px;
-        }
-
-        .visit-socials a {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--ease);
-        }
-
-        .visit-socials a:hover {
-            color: var(--text);
-            border-color: var(--border-strong);
-        }
-
-        .visit-socials svg,
-        .visit-socials i {
-            width: 16px;
-            height: 16px;
-        }
-
-        .qr-container {
-            width: 144px;
-            height: 144px;
-            background: #fff;
-            padding: 8px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-
-        .visit-qr-caption {
-            font-size: 0.72rem;
-            color: var(--muted);
-        }
-
-        /* ---------- Lightbox ---------- */
+        .subview-content { width: 100%; }
+        /* Lightbox */
         .lightbox-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(10, 10, 12, 0.9);
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
+            position: fixed; inset: 0;
+            background: rgba(10, 10, 12, 0.9); z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
             transition: opacity 0.22s ease;
         }
-
         .lightbox-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
+            opacity: 1; pointer-events: auto;
         }
-
         .lightbox-stage {
             position: relative;
-            max-width: 92vw;
-            max-height: 84vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
+            max-width: 92vw; max-height: 84vh;
+            display: flex; flex-direction: column;
+            align-items: center; gap: 12px;
         }
-
         .lightbox-img {
-            max-width: 100%;
-            max-height: 74vh;
-            object-fit: cover;
-            border-radius: 50%;
+            max-width: 100%; max-height: 74vh;
+            object-fit: cover; border-radius: 50%;
             border: 1px solid rgba(255, 255, 255, 0.14);
+            transform: scale(0.92); opacity: 0;
+            transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
         }
-
+        .lightbox-overlay.active .lightbox-img {
+            transform: scale(1); opacity: 1;
+        }
         .lightbox-close-btn {
-            position: absolute;
-            width: 38px;
-            height: 38px;
+            position: absolute; width: 38px; height: 38px;
             border-radius: 50%;
             background: rgba(10, 10, 12, 0.6);
             border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            top: -10px;
-            right: -10px;
+            color: #fff; display: flex;
+            align-items: center; justify-content: center;
+            cursor: pointer; top: -10px; right: -10px;
         }
-
-        .lightbox-close-btn svg {
-            width: 17px;
-            height: 17px;
+        .lightbox-close-btn svg { width: 17px; height: 17px; }
+        /* Bottom Bar */
+        .bottombar {
+            flex-shrink: 0; max-width: 720px; width: 100%;
+            margin: 0 auto; padding: 6px 24px 16px;
+            display: flex; flex-direction: column; align-items: center;
+            text-align: center; gap: 8px; z-index: 10;
         }
-
-        /* ---------- Responsive ---------- */
+        .hero-bio {
+            font-size: clamp(0.82rem, 1.9vw, 0.95rem);
+            color: var(--muted); max-width: 56ch;
+            line-height: 1.45; text-wrap: balance;
+        }
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important; transition: none !important;
+            }
+        }
         @media (max-width: 640px) {
             :root {
                 --core-size: clamp(134px, 34vmin, 176px);
                 --node-size: clamp(70px, 17vmin, 88px);
                 --orbit-r: clamp(114px, 31vmin, 152px);
             }
-
-            .topbar {
-                padding: 12px 16px 4px;
-            }
-
-            .bottombar {
-                padding: 4px 16px 12px;
-            }
-
-            .circle-grid,
-            .circle-grid.skills-circles {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px 12px;
-            }
-
-            .circle-thumb {
-                width: 88px;
-                height: 88px;
-            }
-
-            .circle-icon-badge {
-                width: 68px;
-                height: 68px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation: none !important;
-                transition: none !important;
-            }
+            .topbar { padding: 12px 16px 4px; }
+            .bottombar { padding: 4px 16px 12px; }
         }
     </style>
 </head>
-
 <body>
 
     <header class="topbar">
@@ -896,19 +347,17 @@
         <div class="orbit-system" id="orbit-system" aria-label="Portfolio navigation hub">
             <span class="orbit-ring" aria-hidden="true"></span>
 
-            <!-- Center Core Circle -->
             <button type="button" class="core-circle" id="core-circle" aria-label="Home"></button>
 
-            <!-- 3 Satellite Circles -->
             <button type="button" class="node-circle node-work" data-panel="work" aria-label="Open Work projects">
-                <i data-lucide="grid"></i>
+                <i data-lucide="camera"></i>
                 <span class="node-dots" aria-hidden="true">
                     <span class="node-dot" style="--dot-offset: 0deg"></span>
                 </span>
             </button>
 
             <button type="button" class="node-circle node-skills" data-panel="skills" aria-label="Open Expertise and Skills">
-                <i data-lucide="wrench"></i>
+                <i data-lucide="graduation-cap"></i>
                 <span class="node-dots" aria-hidden="true">
                     <span class="node-dot" style="--dot-offset: 120deg"></span>
                 </span>
@@ -941,7 +390,6 @@
         <p class="hero-bio" id="hero-bio"></p>
     </footer>
 
-    <!-- Lightbox Modal -->
     <div class="lightbox-overlay" id="lightbox" aria-modal="true" role="dialog" aria-label="Photo viewer">
         <div class="lightbox-stage">
             <button type="button" class="lightbox-close-btn" id="lightbox-close" aria-label="Close">
@@ -951,7 +399,6 @@
         </div>
     </div>
 
-    <!-- Dependencies -->
     <script src="assets/lib/icon.js" defer></script>
     <script src="data.js" defer></script>
     <script>
@@ -962,13 +409,9 @@
             }
 
             const profile = portfolioConfig.profile || {};
-            const links = portfolioConfig.links || [];
-            const projects = links.filter(c => c.isVisible !== false && c.type === 'project');
-            const skillsCard = links.find(c => c.type === 'skills');
-            const skills = (skillsCard && skillsCard.skills) || [];
-            const emailCard = links.find(c => c.type === 'email');
+            const projects = portfolioConfig.projects || [];
+            const skills = portfolioConfig.skills || [];
 
-            // Populate hub
             const brandName = document.getElementById('brand-name');
             const brandRole = document.getElementById('brand-role');
             const coreCircle = document.getElementById('core-circle');
@@ -977,14 +420,7 @@
             if (brandName && profile.name) brandName.textContent = profile.name;
             if (brandRole && profile.role) brandRole.textContent = profile.role;
             if (heroBio && profile.bio) heroBio.textContent = profile.bio;
-            if (coreCircle) {
-                renderCoreDefault();
-                coreCircle.addEventListener('click', () => {
-                    if (activeOrbitMode) closeOrbitMode();
-                    if (stageSubview && !stageSubview.hidden) closePanel();
-                });
-            }
-            // Inline stage subview & Orbit modes (Work & Skills)
+
             const orbitSystem = document.getElementById('orbit-system');
             const workOrbitNodes = document.getElementById('work-orbit-nodes');
             const mainNodes = document.querySelectorAll('.node-circle[data-panel]');
@@ -998,9 +434,19 @@
 
             function renderCoreDefault() {
                 if (!coreCircle) return;
-                coreCircle.innerHTML = profile.image
-                    ? `<img src="${profile.image}" alt="${profile.name || 'Profile photo'}">`
-                    : '';
+                if (profile.image) {
+                    const img = document.createElement('img');
+                    img.src = profile.image;
+                    img.alt = profile.name || 'Profile photo';
+                    img.onerror = () => {
+                        coreCircle.innerHTML = '<i data-lucide="user"></i>';
+                        if (window.lucide) lucide.createIcons();
+                    };
+                    coreCircle.appendChild(img);
+                } else {
+                    coreCircle.innerHTML = '<i data-lucide="user"></i>';
+                    if (window.lucide) lucide.createIcons();
+                }
             }
 
             function openOrbitMode(mode) {
@@ -1019,7 +465,7 @@
                         return `
                             <div class="work-orbit-wrap" style="--angle: ${angle}deg;">
                                 <button type="button" class="orbit-circle project-media" data-work-idx="${i}" data-gallery='${JSON.stringify(gallery)}' data-title="${card.title}" title="${card.title}" aria-label="View ${card.title} photo">
-                                    <i data-lucide="image"></i>
+                                    <img src="${card.image}" alt="${card.title}" data-icon="${card.icon || 'camera-off'}" class="work-orbit-img">
                                     <span class="orbit-dots" aria-hidden="true">
                                         <span class="orbit-dot" style="--dot-offset: ${dotOffset}deg"></span>
                                     </span>
@@ -1027,16 +473,6 @@
                             </div>
                         `;
                     }).join('');
-
-                    workOrbitNodes.querySelectorAll('.orbit-circle').forEach(btn => {
-                        const card = projects[Number(btn.dataset.workIdx)];
-                        if (!card) return;
-                        const showInfo = () => {
-                            if (heroBio) heroBio.textContent = `${card.title} — ${card.description || ''}`;
-                        };
-                        btn.addEventListener('mouseenter', showInfo);
-                        btn.addEventListener('focus', showInfo);
-                    });
                 } else if (mode === 'skills') {
                     const step = 360 / Math.max(skills.length, 1);
                     workOrbitNodes.innerHTML = skills.map((s, i) => {
@@ -1045,7 +481,7 @@
                         return `
                             <div class="work-orbit-wrap" style="--angle: ${angle}deg;">
                                 <button type="button" class="orbit-circle" data-skill-idx="${i}" title="${s.name}" aria-label="${s.name}: ${s.detail || ''}">
-                                    <i data-lucide="${s.icon || 'wrench'}"></i>
+                                    <i data-lucide="${s.icon || 'graduation-cap'}"></i>
                                     <span class="orbit-dots" aria-hidden="true">
                                         <span class="orbit-dot" style="--dot-offset: ${dotOffset}deg"></span>
                                     </span>
@@ -1053,21 +489,8 @@
                             </div>
                         `;
                     }).join('');
-
-                    workOrbitNodes.querySelectorAll('.orbit-circle').forEach(btn => {
-                        const idx = Number(btn.dataset.skillIdx);
-                        const skill = skills[idx];
-                        if (!skill) return;
-                        const showDetail = () => {
-                            workOrbitNodes.querySelectorAll('.orbit-circle').forEach(b => b.classList.remove('active'));
-                            btn.classList.add('active');
-                            if (heroBio) heroBio.textContent = `${skill.name} — ${skill.detail || ''}`;
-                        };
-                        btn.addEventListener('click', showDetail);
-                        btn.addEventListener('mouseenter', showDetail);
-                    });
                 } else if (mode === 'social') {
-                    const socials = profile.socials || [];
+                    const socials = portfolioConfig.links || [];
                     const step = 360 / Math.max(socials.length, 1);
                     workOrbitNodes.innerHTML = socials.map((s, i) => {
                         const angle = i * step - 90;
@@ -1083,18 +506,58 @@
                             </div>
                         `;
                     }).join('');
+                }
 
-                    workOrbitNodes.querySelectorAll('.orbit-circle').forEach(btn => {
+                const wraps = workOrbitNodes.querySelectorAll('.work-orbit-wrap');
+                workOrbitNodes.hidden = false;
+                wraps.forEach((wrap, i) => {
+                    wrap.style.transitionDelay = `${i * 60}ms`;
+                    requestAnimationFrame(() => wrap.classList.add('pop-in'));
+                });
+
+                workOrbitNodes.querySelectorAll('.orbit-circle').forEach(btn => {
+                    if (mode === 'work') {
+                        const card = projects[Number(btn.dataset.workIdx)];
+                        if (!card) return;
+                        const showInfo = () => {
+                            if (heroBio) heroBio.textContent = `${card.title} — ${card.description || ''}`;
+                        };
+                        btn.addEventListener('mouseenter', showInfo);
+                        btn.addEventListener('focus', showInfo);
+                        btn.addEventListener('click', () => {
+                            const gallery = JSON.parse(btn.getAttribute('data-gallery') || '[]');
+                            if (gallery.length > 0) openLightbox(gallery, 0, btn.getAttribute('data-title') || '', card.icon);
+                        });
+                        const img = btn.querySelector('.work-orbit-img');
+                        if (img) {
+                            img.onerror = () => {
+                                const iconEl = document.createElement('i');
+                                iconEl.setAttribute('data-lucide', img.dataset.icon);
+                                img.parentElement.replaceChild(iconEl, img);
+                                if (window.lucide) lucide.createIcons();
+                            };
+                        }
+                    } else if (mode === 'skills') {
+                        const idx = Number(btn.dataset.skillIdx);
+                        const skill = skills[idx];
+                        if (!skill) return;
+                        const showDetail = () => {
+                            workOrbitNodes.querySelectorAll('.orbit-circle').forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            if (heroBio) heroBio.textContent = `${skill.name} — ${skill.detail || ''}`;
+                        };
+                        btn.addEventListener('click', showDetail);
+                        btn.addEventListener('mouseenter', showDetail);
+                    } else if (mode === 'social') {
                         const url = btn.dataset.socialUrl || '';
                         const openSocial = () => { if (url) window.open(url, '_blank'); };
                         btn.addEventListener('click', openSocial);
                         btn.addEventListener('mouseenter', () => {
                             if (heroBio) heroBio.textContent = btn.getAttribute('aria-label');
                         });
-                    });
-                }
+                    }
+                });
 
-                workOrbitNodes.hidden = false;
                 if (window.lucide) lucide.createIcons();
             }
 
@@ -1112,179 +575,12 @@
                 }
             }
 
-            function buildContactHtml() {
-                const email = (emailCard && emailCard.url) ? emailCard.url : 'mailto:';
-                const address = email.replace('mailto:', '');
-                const socialsHtml = (profile.socials && profile.socials.length > 0)
-                    ? `<div class="visit-socials">${profile.socials.map(s => `
-                        <a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.label || s.icon}">
-                            <i data-lucide="${s.icon}"></i>
-                        </a>`).join('')}</div>`
-                    : '';
-
-                return `
-                    <div class="flip-card" id="flip-card">
-                        <div class="flip-inner">
-                            <div class="flip-face flip-front">
-                                <div class="contact-panel">
-                                    <div>
-                                        <h3 class="contact-heading">Let's work together</h3>
-                                        <p class="contact-blurb">Have a project in mind? Send me a message and I'll get back to you.</p>
-                                    </div>
-                                    <form class="contact-form" id="contact-form" novalidate>
-                                        <div class="form-field">
-                                            <label for="cf-name">Name</label>
-                                            <input id="cf-name" name="name" type="text" required placeholder="Your name" autocomplete="name">
-                                        </div>
-                                        <div class="form-field">
-                                            <label for="cf-email">Email</label>
-                                            <input id="cf-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
-                                        </div>
-                                        <div class="form-field">
-                                            <label for="cf-message">Message</label>
-                                            <textarea id="cf-message" name="message" rows="4" required placeholder="Tell me about your project"></textarea>
-                                        </div>
-                                        <p class="form-status" aria-live="polite"></p>
-                                        <button type="submit" class="form-submit">
-                                            <span>Send Message</span>
-                                            <i data-lucide="arrow-up-right"></i>
-                                        </button>
-                                    </form>
-                                </div>
-                                <div class="flip-footer">
-                                    <button type="button" class="flip-btn" id="flip-front-btn">
-                                        <i data-lucide="credit-card"></i>
-                                        <span>Business Card &amp; QR</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="flip-face flip-back" aria-hidden="true" inert>
-                                <div class="visit-card">
-                                    ${profile.image ? `<img src="${profile.image}" alt="${profile.name}" class="visit-avatar">` : ''}
-                                    <div>
-                                        <p class="visit-name">${profile.name || ''}</p>
-                                        <p class="visit-role">${profile.role || ''}</p>
-                                    </div>
-                                    <a class="visit-email" href="${email}">
-                                        <i data-lucide="mail"></i>
-                                        ${address}
-                                    </a>
-                                    ${socialsHtml}
-                                    <div class="qr-container" id="qr-container"></div>
-                                    <p class="visit-qr-caption">Scan to connect</p>
-                                </div>
-                                <div class="flip-footer">
-                                    <button type="button" class="flip-btn" id="flip-back-btn">
-                                        <i data-lucide="rotate-ccw"></i>
-                                        <span>Back to Form</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            function wireContactEvents() {
-                const email = (emailCard && emailCard.url) ? emailCard.url : 'mailto:';
-                const qrContainer = document.getElementById('qr-container');
-                if (qrContainer && window.QRCode) {
-                    new QRCode(qrContainer, {
-                        text: email,
-                        width: 128,
-                        height: 128,
-                        colorDark: "#0f0f11",
-                        colorLight: "#ffffff",
-                        correctLevel: QRCode.CorrectLevel.H
-                    });
-                }
-
-                const flipCard = document.getElementById('flip-card');
-                const flipFront = flipCard ? flipCard.querySelector('.flip-front') : null;
-                const flipBack = flipCard ? flipCard.querySelector('.flip-back') : null;
-                const flipFrontBtn = document.getElementById('flip-front-btn');
-                const flipBackBtn = document.getElementById('flip-back-btn');
-
-                function setFlipped(isFlipped) {
-                    if (!flipCard || !flipFront || !flipBack) return;
-                    flipCard.classList.toggle('flipped', isFlipped);
-                    flipFront.toggleAttribute('inert', isFlipped);
-                    flipFront.setAttribute('aria-hidden', String(isFlipped));
-                    flipBack.toggleAttribute('inert', !isFlipped);
-                    flipBack.setAttribute('aria-hidden', String(!isFlipped));
-                    if (isFlipped && flipBackBtn) flipBackBtn.focus();
-                    if (!isFlipped && flipFrontBtn) flipFrontBtn.focus();
-                }
-
-                if (flipFrontBtn) flipFrontBtn.addEventListener('click', () => setFlipped(true));
-                if (flipBackBtn) flipBackBtn.addEventListener('click', () => setFlipped(false));
-
-                const form = document.getElementById('contact-form');
-                const formspreeId = (portfolioConfig.contact && portfolioConfig.contact.formspreeId) || '';
-                if (form) {
-                    form.addEventListener('submit', async (e) => {
-                        e.preventDefault();
-                        if (!form.checkValidity()) {
-                            form.reportValidity();
-                            return;
-                        }
-                        const payload = {
-                            name: form.name.value.trim(),
-                            email: form.email.value.trim(),
-                            message: form.message.value.trim()
-                        };
-                        const status = form.querySelector('.form-status');
-                        if (formspreeId) {
-                            const btn = form.querySelector('.form-submit');
-                            btn.disabled = true;
-                            btn.querySelector('span').textContent = 'Sending...';
-                            status.className = 'form-status';
-                            status.textContent = '';
-                            try {
-                                const res = await fetch(`https://formspree.io/f/${formspreeId}`, {
-                                    method: 'POST',
-                                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                                    body: JSON.stringify(payload)
-                                });
-                                if (res.ok) {
-                                    status.className = 'form-status success';
-                                    status.textContent = 'Message sent. I\u2019ll get back to you.';
-                                    form.reset();
-                                } else {
-                                    throw new Error('Request failed');
-                                }
-                            } catch (err) {
-                                status.className = 'form-status error';
-                                status.textContent = 'Something went wrong. Please email me directly.';
-                            } finally {
-                                btn.disabled = false;
-                                btn.querySelector('span').textContent = 'Send Message';
-                            }
-                        } else if (email.startsWith('mailto:')) {
-                            if (status) {
-                                status.className = 'form-status success';
-                                status.textContent = 'Opening your email client\u2026';
-                            }
-                            const subject = encodeURIComponent(`Portfolio message from ${payload.name}`);
-                            const body = encodeURIComponent(`Name: ${payload.name}\nEmail: ${payload.email}\n\n${payload.message}`);
-                            window.location.href = `${email}?subject=${subject}&body=${body}`;
-                        }
-                    });
-                }
-            }
-
             function openPanel(type) {
                 if (type === 'work' || type === 'skills' || type === 'social') {
                     openOrbitMode(type);
                     return;
                 }
                 lastTrigger = document.activeElement;
-                if (type === 'contact') {
-                    subviewTitle.textContent = 'Contact';
-                    subviewCount.textContent = '';
-                    subviewContent.innerHTML = buildContactHtml();
-                    wireContactEvents();
-                }
                 if (orbitSystem) orbitSystem.hidden = true;
                 if (stageSubview) stageSubview.hidden = false;
                 if (window.lucide) lucide.createIcons();
@@ -1305,7 +601,19 @@
             });
             if (subviewBack) subviewBack.addEventListener('click', closePanel);
 
-            // Lightbox
+            coreCircle.addEventListener('click', () => {
+                mainNodes.forEach(n => { n.hidden = false; });
+                if (workOrbitNodes) workOrbitNodes.hidden = true;
+                orbitSystem.classList.add('home-return');
+                coreCircle.classList.add('home-return');
+                setTimeout(() => {
+                    orbitSystem.classList.remove('home-return');
+                    coreCircle.classList.remove('home-return');
+                    if (activeOrbitMode) closeOrbitMode();
+                    if (stageSubview && !stageSubview.hidden) closePanel();
+                }, 220);
+            });
+
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
             const lightboxClose = document.getElementById('lightbox-close');
@@ -1313,19 +621,39 @@
             let galleryIndex = 0;
             let lastLightboxTrigger = null;
 
-            function openLightbox(imgs, index, title) {
+            function openLightbox(imgs, index, title, icon) {
                 lastLightboxTrigger = document.activeElement;
                 gallery = imgs;
                 galleryIndex = index;
                 lightboxImg.src = gallery[galleryIndex];
                 lightboxImg.alt = title ? `${title} photo` : 'Project photo';
+                lightboxImg.style.display = '';
+                lightboxImg.onerror = null;
+                const existingFallback = lightboxImg.parentElement.querySelector('.lightbox-fallback');
+                if (existingFallback) existingFallback.remove();
+                lightboxImg.onerror = () => {
+                    lightboxImg.style.display = 'none';
+                    const iconEl = document.createElement('i');
+                    iconEl.className = 'lightbox-fallback';
+                    iconEl.setAttribute('data-lucide', icon || 'camera-off');
+                    lightboxImg.parentElement.appendChild(iconEl);
+                    if (window.lucide) lucide.createIcons();
+                };
                 lightbox.classList.add('active');
                 lightboxClose.focus();
             }
 
             function closeLightbox() {
+                lightboxImg.style.opacity = '0';
+                lightboxImg.style.transform = 'scale(0.92)';
                 lightbox.classList.remove('active');
-                setTimeout(() => { lightboxImg.removeAttribute('src'); }, 220);
+                setTimeout(() => {
+                    lightboxImg.removeAttribute('src');
+                    lightboxImg.style.opacity = '';
+                    lightboxImg.style.transform = '';
+                    const existingFallback = lightboxImg.parentElement.querySelector('.lightbox-fallback');
+                    if (existingFallback) existingFallback.remove();
+                }, 220);
                 if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
                     lastLightboxTrigger.focus();
                     lastLightboxTrigger = null;
@@ -1335,6 +663,10 @@
             function stepLightbox(dir) {
                 galleryIndex = (galleryIndex + dir + gallery.length) % gallery.length;
                 lightboxImg.src = gallery[galleryIndex];
+                lightboxImg.style.display = '';
+                lightboxImg.onerror = null;
+                const existingFallback = lightboxImg.parentElement.querySelector('.lightbox-fallback');
+                if (existingFallback) existingFallback.remove();
             }
 
             document.addEventListener('click', (e) => {
@@ -1343,7 +675,8 @@
                 const imgs = JSON.parse(media.getAttribute('data-gallery') || '[]');
                 if (imgs.length > 0) {
                     e.preventDefault();
-                    openLightbox(imgs, 0, media.getAttribute('data-title') || '');
+                    const card = projects[Number(media.dataset.workIdx)];
+                    openLightbox(imgs, 0, media.getAttribute('data-title') || '', card?.icon);
                 }
             });
 
@@ -1362,14 +695,6 @@
                     closePanel();
                     return;
                 }
-                if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.project-media[data-gallery]')) {
-                    const media = e.target.closest('.project-media[data-gallery]');
-                    const imgs = JSON.parse(media.getAttribute('data-gallery') || '[]');
-                    if (imgs.length > 0) {
-                        e.preventDefault();
-                        openLightbox(imgs, 0, media.getAttribute('data-title') || '');
-                    }
-                }
             });
 
             lightboxClose.addEventListener('click', closeLightbox);
@@ -1377,9 +702,13 @@
                 if (e.target === lightbox) closeLightbox();
             });
 
-            if (window.lucide) lucide.createIcons();
+            document.body.classList.add('hub-loaded');
+            document.querySelectorAll('.node-circle').forEach((n, i) => {
+                n.style.transitionDelay = `${i * 120}ms`;
+            });
+
+            renderCoreDefault();
         });
     </script>
 </body>
-
 </html>

@@ -5,3 +5,10 @@ node_modules/
 public/
 resources/
 
+# Local agent configs (not part of the deployed site)
+.claude/
+.agent/
+
+# Local library downloads
+lucide.js
+
