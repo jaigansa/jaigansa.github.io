@@ -109,8 +109,6 @@
             position: relative;
             width: calc(var(--orbit-r) * 2 + var(--node-size));
             height: calc(var(--orbit-r) * 2 + var(--node-size));
-            max-width: 100%; max-height: 100%;
-            display: flex; align-items: center; justify-content: center;
         }
         .orbit-ring {
             position: absolute;
@@ -460,12 +458,11 @@
                     const step = 360 / Math.max(projects.length, 1);
                     workOrbitNodes.innerHTML = projects.map((card, i) => {
                         const angle = i * step - 90;
-                        const gallery = (card.images && card.images.length > 0) ? card.images : [card.image];
                         const dotOffset = (i * 360 / Math.max(projects.length, 1));
                         return `
                             <div class="work-orbit-wrap" style="--angle: ${angle}deg;">
-                                <button type="button" class="orbit-circle project-media" data-work-idx="${i}" data-gallery='${JSON.stringify(gallery)}' data-title="${card.title}" title="${card.title}" aria-label="View ${card.title} photo">
-                                    <img src="${card.image}" alt="${card.title}" data-icon="${card.icon || 'camera-off'}" class="work-orbit-img">
+                                <button type="button" class="orbit-circle project-media" data-work-idx="${i}" data-gallery='["${card.image}"]' data-title="${card.title}" title="${card.title}" aria-label="View ${card.title} photo">
+                                    <img src="${card.image}" alt="${card.title}" data-icon="camera-off" class="work-orbit-img">
                                     <span class="orbit-dots" aria-hidden="true">
                                         <span class="orbit-dot" style="--dot-offset: ${dotOffset}deg"></span>
                                     </span>
@@ -526,7 +523,7 @@
                         btn.addEventListener('focus', showInfo);
                         btn.addEventListener('click', () => {
                             const gallery = JSON.parse(btn.getAttribute('data-gallery') || '[]');
-                            if (gallery.length > 0) openLightbox(gallery, 0, btn.getAttribute('data-title') || '', card.icon);
+                            if (gallery.length > 0) openLightbox(gallery, 0, btn.getAttribute('data-title') || '');
                         });
                         const img = btn.querySelector('.work-orbit-img');
                         if (img) {
@@ -580,11 +577,8 @@
                     openOrbitMode(type);
                     return;
                 }
-                lastTrigger = document.activeElement;
-                if (orbitSystem) orbitSystem.hidden = true;
-                if (stageSubview) stageSubview.hidden = false;
-                if (window.lucide) lucide.createIcons();
-                if (subviewBack) subviewBack.focus();
+                // Unknown panel type — do nothing
+                return;
             }
 
             function closePanel() {
@@ -621,7 +615,7 @@
             let galleryIndex = 0;
             let lastLightboxTrigger = null;
 
-            function openLightbox(imgs, index, title, icon) {
+            function openLightbox(imgs, index, title) {
                 lastLightboxTrigger = document.activeElement;
                 gallery = imgs;
                 galleryIndex = index;
@@ -635,7 +629,7 @@
                     lightboxImg.style.display = 'none';
                     const iconEl = document.createElement('i');
                     iconEl.className = 'lightbox-fallback';
-                    iconEl.setAttribute('data-lucide', icon || 'camera-off');
+                    iconEl.setAttribute('data-lucide', 'camera-off');
                     lightboxImg.parentElement.appendChild(iconEl);
                     if (window.lucide) lucide.createIcons();
                 };
@@ -675,8 +669,7 @@
                 const imgs = JSON.parse(media.getAttribute('data-gallery') || '[]');
                 if (imgs.length > 0) {
                     e.preventDefault();
-                    const card = projects[Number(media.dataset.workIdx)];
-                    openLightbox(imgs, 0, media.getAttribute('data-title') || '', card?.icon);
+                    openLightbox(imgs, 0, media.getAttribute('data-title') || '');
                 }
             });
 
