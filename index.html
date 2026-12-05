@@ -219,10 +219,17 @@
             border-radius: 50%; background: currentColor; opacity: 0.6;
             transform: rotate(var(--dot-offset, 0deg)) translateY(calc(var(--node-size) / 2));
         }
-        .orbit-circle:hover, .orbit-circle:focus-visible, .orbit-circle.active {
+        .orbit-circle:hover, .orbit-circle:focus-visible {
             transform: scale(1.08);
             background: var(--primary); color: var(--primary-inverse);
             border-color: var(--primary);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+        }
+        /* Active skill: fill only, no border */
+        .orbit-circle.active {
+            transform: scale(1.08);
+            background: var(--primary); color: var(--primary-inverse);
+            border-color: transparent;
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
         }
         /* Mobile two-tap: first tap selects the social link, second opens it */
