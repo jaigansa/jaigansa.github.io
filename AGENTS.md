@@ -101,6 +101,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - `<body>`:
   - `.topbar` — brand name/role (filled from `data.js`) + status pill.
   - `main.stage` — `.orbit-system` (core + 3 satellites + `#work-orbit-nodes`) and a dormant `.stage-subview`.
+  - `.orbit-system` is `position: fixed; top/left 50%; transform: translate(-50%,-50%)` — locked to the **viewport middle** so topbar/bottombar height changes (e.g. longer bio text) never move it.
   - `.bottombar` — `#hero-bio` (bio or hovered item description).
   - `.lightbox-overlay` — close button + `#lightbox-img`.
   - Scripts: `assets/lib/lucide.min.js`, then `data.js` (`defer`), then inline JS on `DOMContentLoaded`.

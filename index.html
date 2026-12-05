@@ -91,11 +91,14 @@
             padding: 8px 16px; position: relative;
         }
         .orbit-system {
-            position: relative;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
             width: calc(var(--orbit-r) * 2 + var(--node-size));
             height: calc(var(--orbit-r) * 2 + var(--node-size));
             max-width: 100%; max-height: 100%;
             display: flex; align-items: center; justify-content: center;
+            z-index: 5;
         }
         .orbit-ring {
             position: absolute;
