@@ -27,7 +27,8 @@ const portfolioConfig = {
         name: "Jai Ganesh",
         role: "Designer & Fabricator",
         bio: "...",
-        image: "./assets/images/profile.webp"
+        image: "./assets/images/profile.webp",
+        status: true
     },
     projects: [
         {

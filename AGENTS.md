@@ -63,7 +63,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - See **§4 Skill: animate-css** for the animation selection workflow.
 
 ### 2.7 Owner & Contact Rules
-- Owner is self-employed ("Self-Employed" status pill in the topbar).
+- The topbar status pill is driven by `profile.status` in `data.js`: `true` → "Available", `false` → "Busy" (amber dot). Never hardcode the pill text.
 - **No CV download, no resume link, no "Download CV" button anywhere.**
 - **No contact form.** No email form or message-submission UI.
 - Contact is through direct social links only (GitHub, Signal, Email, YouTube, Instagram, Blog) from the social orbit and bottombar.
@@ -108,7 +108,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 ### 3.2 `data.js` — `portfolioConfig` schema
 ```js
 {
-  profile: { name, role, bio, image },
+  profile: { name, role, bio, image, status },   // status: true=Available, false=Busy
   projects: [ { id, title, description, image } ],   // no url, no icon field
   skills:   [ { id, icon, name, detail } ],           // icon = lucide name
   links:    [ { id, icon, label, url } ]              // icon = lucide name

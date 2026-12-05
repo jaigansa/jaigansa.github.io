@@ -4,7 +4,8 @@ const portfolioConfig = {
         name: "Jai Ganesh",
         role: "Designer & Fabricator",
         bio: "Mechanical designer & metal fabricator — FreeCAD, truck bodies, AI-assisted web tools.",
-        image: "./assets/images/profile.webp"
+        image: "./assets/images/profile.webp",
+        status: true
     },
 
     projects: [

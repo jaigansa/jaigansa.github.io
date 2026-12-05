@@ -47,7 +47,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - New animations: keep under 300ms, stagger 60–120ms max.
 
 ### 7. Owner & Contact Rules
-- Site owner is self-employed ("Self-Employed" status pill in topbar).
+- The topbar status pill is driven by `profile.status` in `data.js`: `true` → "Available", `false` → "Busy" (amber dot). Never hardcode the pill text.
 - **No CV download, no resume link, no "Download CV" button anywhere.** The owner does not share a CV.
 - **No contact form.** Do not add or keep a contact form, email form, or message submission UI.
 - Contact is through direct social links only (GitHub, Signal, Email, YouTube, Instagram, Blog) from the social satellite and bottombar.

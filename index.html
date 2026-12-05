@@ -83,6 +83,7 @@
             width: 7px; height: 7px; border-radius: 50%;
             background: #16a34a; flex-shrink: 0;
         }
+        .status-pill.is-busy .status-dot { background: #d97706; }
         /* Orbit System */
         .stage {
             flex: 1; min-height: 0;
@@ -324,7 +325,7 @@
             <h1 class="brand-name" id="brand-name">Jai Ganesh</h1>
             <span class="brand-role" id="brand-role">Designer &amp; Fabricator</span>
         </div>
-        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Self-Employed</span>
+        <span class="status-pill" id="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="status-text">Available</span></span>
     </header>
 
     <main class="stage">
@@ -414,10 +415,14 @@
             const brandRole = document.getElementById('brand-role');
             const coreCircle = document.getElementById('core-circle');
             const heroBio = document.getElementById('hero-bio');
+            const statusPill = document.getElementById('status-pill');
+            const statusText = document.getElementById('status-text');
 
             if (brandName && profile.name) brandName.textContent = profile.name;
             if (brandRole && profile.role) brandRole.textContent = profile.role;
             if (heroBio && profile.bio) heroBio.textContent = profile.bio;
+            if (statusText) statusText.textContent = profile.status === false ? 'Busy' : 'Available';
+            if (statusPill) statusPill.classList.toggle('is-busy', profile.status === false);
 
             const orbitSystem = document.getElementById('orbit-system');
             const workOrbitNodes = document.getElementById('work-orbit-nodes');
