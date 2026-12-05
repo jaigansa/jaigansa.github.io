@@ -333,22 +333,21 @@
 
             <button type="button" class="core-circle" id="core-circle" aria-label="Home"></button>
 
-            <button type="button" class="node-circle node-work" data-panel="work" aria-label="Open Work projects">
-                <i></i>
+            <button type="button" class="node-circle node-work"                 <i data-lucide="camera"></i>
                 <span class="node-dots" aria-hidden="true">
                     <span class="node-dot" style="--dot-offset: 0deg"></span>
                 </span>
             </button>
 
             <button type="button" class="node-circle node-skills" data-panel="skills" aria-label="Open Expertise and Skills">
-                <i></i>
+                <i data-lucide="graduation-cap"></i>
                 <span class="node-dots" aria-hidden="true">
                     <span class="node-dot" style="--dot-offset: 120deg"></span>
                 </span>
             </button>
 
             <button type="button" class="node-circle node-social" data-panel="social" aria-label="Open Social links">
-                <i></i>
+                <i data-lucide="share-2"></i>
                 <span class="node-dots" aria-hidden="true">
                     <span class="node-dot" style="--dot-offset: 240deg"></span>
                 </span>
@@ -360,8 +359,7 @@
         <section class="stage-subview" id="stage-subview" hidden aria-live="polite">
             <div class="subview-head">
                 <button type="button" class="subview-back" id="subview-back">
-                    <i></i>
-                    <span>Back</span>
+                    <i data-lucide="arrow-left"></i>
                 </button>
                 <h2 class="subview-title" id="subview-title"></h2>
                 <span class="subview-count" id="subview-count"></span>
@@ -377,12 +375,13 @@
     <div class="lightbox-overlay" id="lightbox" aria-modal="true" role="dialog" aria-label="Photo viewer">
         <div class="lightbox-stage">
             <button type="button" class="lightbox-close-btn" id="lightbox-close" aria-label="Close">
-                <i></i>
+                <i data-lucide="x"></i>
             </button>
             <img alt="Project photo" class="lightbox-img" id="lightbox-img" decoding="async">
         </div>
     </div>
 
+    <script src="assets/lib/lucide.min.js"></script>
     <script src="data.js" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -440,11 +439,13 @@
                     img.height = 1152;
                     img.decoding = 'async';
                     img.onerror = () => {
-                        coreCircle.innerHTML = '<i></i>';
+                        coreCircle.innerHTML = '<i data-lucide="user"></i>';
+                        lucide.createIcons();
                                             };
                     coreCircle.appendChild(img);
                 } else {
-                    coreCircle.innerHTML = '<i></i>';
+                    coreCircle.innerHTML = '<i data-lucide="user"></i>';
+                    lucide.createIcons();
                                     }
             }
 
@@ -471,6 +472,7 @@
                             </div>
                         `;
                     }).join('');
+                lucide.createIcons();
                 } else if (mode === 'skills') {
                     const step = 360 / Math.max(skills.length, 1);
                     workOrbitNodes.innerHTML = skills.map((s, i) => {
@@ -479,7 +481,7 @@
                         return `
                             <div class="work-orbit-wrap" style="--angle: ${angle}deg;">
                                 <button type="button" class="orbit-circle" data-skill-idx="${i}" title="${s.name}" aria-label="${s.name}: ${s.detail || ''}">
-                                    <i></i>
+                                    <i data-lucide="${s.icon || 'graduation-cap'}"></i>
                                     <span class="orbit-dots" aria-hidden="true">
                                         <span class="orbit-dot" style="--dot-offset: ${dotOffset}deg"></span>
                                     </span>
@@ -487,6 +489,7 @@
                             </div>
                         `;
                     }).join('');
+                lucide.createIcons();
                 } else if (mode === 'social') {
                     const socials = portfolioConfig.links || [];
                     const step = 360 / Math.max(socials.length, 1);
@@ -496,7 +499,7 @@
                         return `
                             <div class="work-orbit-wrap" style="--angle: ${angle}deg;">
                                 <button type="button" class="orbit-circle" data-social-url="${s.url || ''}" aria-label="${s.label || s.icon || 'Social'}" title="${s.label || s.icon || 'Social'}">
-                                    <i></i>
+                                    <i data-lucide="${s.icon || 'share-2'}"></i>
                                     <span class="orbit-dots" aria-hidden="true">
                                         <span class="orbit-dot" style="--dot-offset: ${dotOffset}deg"></span>
                                     </span>
@@ -504,6 +507,7 @@
                             </div>
                         `;
                     }).join('');
+                lucide.createIcons();
                 }
 
                 const wraps = workOrbitNodes.querySelectorAll('.work-orbit-wrap');
@@ -530,7 +534,9 @@
                         if (img) {
                             img.onerror = () => {
                                 const iconEl = document.createElement('i');
+                                iconEl.setAttribute('data-lucide', img.dataset.icon);
                                 img.parentElement.replaceChild(iconEl, img);
+                                lucide.createIcons();
                                                             };
                         }
                     } else if (mode === 'skills') {
@@ -628,6 +634,8 @@
                     const iconEl = document.createElement('i');
                     iconEl.className = 'lightbox-fallback';
                     lightboxImg.parentElement.appendChild(iconEl);
+                    iconEl.setAttribute('data-lucide', 'camera-off');
+                    lucide.createIcons();
                                     };
                 lightbox.classList.add('active');
                 lightboxClose.focus();
@@ -697,6 +705,7 @@
             });
 
             renderCoreDefault();
+            lucide.createIcons();
                     });
     </script>
 </body>
