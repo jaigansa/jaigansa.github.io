@@ -134,6 +134,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - `.work-orbit-wrap` positions each inner circle around `.orbit-system` via `--angle` and `translate(var(--orbit-r))`.
 - Angles computed as `i * (360 / count) - 90`.
 - `pop-in` class + staggered `transitionDelay` (60ms) animates entrance.
+- Every inner `.orbit-circle` also carries an orbiting `.orbit-dots` / `.orbit-dot` (same 14s `node-dots-spin` as the satellites), inset ~5px so it stays inside the circle's `overflow: hidden`.
 - `activeOrbitMode` tracks open mode; Escape and core click close it.
 
 ---

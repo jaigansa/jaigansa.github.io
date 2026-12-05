@@ -196,6 +196,7 @@
         }
         /* Shared Orbit Circle */
         .orbit-circle {
+            position: relative;
             width: 100%; height: 100%; border-radius: 50%;
             border: 1px solid var(--border-strong);
             background: var(--bg); color: var(--text);
@@ -203,6 +204,17 @@
             cursor: pointer; padding: 0;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
             transition: transform var(--ease), background-color var(--ease), color var(--ease), border-color var(--ease), box-shadow var(--ease);
+        }
+        /* Orbiting dot on every inner circle (kept inside overflow) */
+        .orbit-dots {
+            position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+            animation: node-dots-spin 14s linear infinite;
+        }
+        .orbit-dot {
+            position: absolute; top: 50%; left: 50%;
+            width: 6px; height: 6px; margin-top: -3px; margin-left: -3px;
+            border-radius: 50%; background: currentColor; opacity: 0.6;
+            transform: rotate(var(--dot-offset, 0deg)) translateY(calc(var(--node-size) / 2 - 5px));
         }
         .orbit-circle:hover, .orbit-circle:focus-visible, .orbit-circle.active {
             transform: scale(1.08);
