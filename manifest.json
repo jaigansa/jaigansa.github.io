@@ -1,0 +1,18 @@
+{
+  "name": "Jai Ganesh — Designer & Fabricator",
+  "short_name": "Jai Ganesh",
+  "description": "Portfolio of Jai Ganesh — mechanical designer and fabricator. 3D modeling with FreeCAD, metal fabrication, and AI-assisted apps.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./assets/images/profile.jpg",
+      "sizes": "1152x1152",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

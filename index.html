@@ -7,6 +7,8 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/jpeg" href="./assets/images/profile.jpg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preload" href="./assets/images/profile.jpg" as="image">
     <link rel="preload" href="assets/fonts/inter/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/inter/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/inter/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -395,7 +397,7 @@
             <button type="button" class="lightbox-close-btn" id="lightbox-close" aria-label="Close">
                 <i data-lucide="x"></i>
             </button>
-            <img alt="Project photo" class="lightbox-img" id="lightbox-img">
+            <img alt="Project photo" class="lightbox-img" id="lightbox-img" decoding="async">
         </div>
     </div>
 
@@ -411,6 +413,21 @@
             const profile = portfolioConfig.profile || {};
             const projects = portfolioConfig.projects || [];
             const skills = portfolioConfig.skills || [];
+
+            const imageDims = {
+                "design.webp": { w: 795, h: 782 },
+                "fabrication.webp": { w: 822, h: 781 },
+                "apps.webp": { w: 991, h: 717 },
+                "games.webp": { w: 986, h: 711 },
+                "prints.webp": { w: 900, h: 700 },
+                "cnc.webp": { w: 900, h: 700 },
+            };
+
+            function getDims(src) {
+                const name = src.split("/").pop();
+                const d = imageDims[name];
+                return d ? `width="${d.w}" height="${d.h}"` : "";
+            }
 
             const brandName = document.getElementById('brand-name');
             const brandRole = document.getElementById('brand-role');
@@ -438,6 +455,9 @@
                     const img = document.createElement('img');
                     img.src = profile.image;
                     img.alt = profile.name || 'Profile photo';
+                    img.width = 1152;
+                    img.height = 1152;
+                    img.decoding = 'async';
                     img.onerror = () => {
                         coreCircle.innerHTML = '<i data-lucide="user"></i>';
                         if (window.lucide) lucide.createIcons();
@@ -464,7 +484,7 @@
                         return `
                             <div class="work-orbit-wrap" style="--angle: ${angle}deg;">
                                 <button type="button" class="orbit-circle project-media" data-work-idx="${i}" data-gallery='["${card.image}"]' data-title="${card.title}" title="${card.title}" aria-label="View ${card.title} photo">
-                                    <img src="${card.image}" alt="${card.title}" data-icon="camera-off" class="work-orbit-img">
+                                    <img src="${card.image}" alt="${card.title}" data-icon="camera-off" class="work-orbit-img" ${getDims(card.image)} decoding="async">
                                     <span class="orbit-dots" aria-hidden="true">
                                         <span class="orbit-dot" style="--dot-offset: ${dotOffset}deg"></span>
                                     </span>
