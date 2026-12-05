@@ -138,6 +138,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - `pop-in` class + staggered `transitionDelay` (60ms) animates entrance.
 - Every inner `.orbit-circle` also carries an orbiting `.orbit-dots` / `.orbit-dot` (same 14s `node-dots-spin` as the satellites), riding on the circle border (`translateY(--node-size/2)`). `.orbit-circle` uses `overflow: visible`; project images stay circular via `border-radius: 50%` on the `<img>` itself.
 - Social links (`data-social-url`) use two-tap on touch: `isCoarsePointer = matchMedia('(pointer: coarse)')`. First tap adds `.selected` and shows the link name in the bottombar; second tap on the same link calls `window.open(url, '_blank', 'noopener')`. Desktop opens on first click.
+- Selected state visuals (both `.orbit-circle.active` for skills and `.orbit-circle.selected` for social links): fill `--primary`, invert to `--primary-inverse`, `scale(1.08)`, **no border** (`border-color: transparent`) and **no outer ring** — selection is shown by the inverted fill alone. Hover/focus still keep the primary border. (The `.orbit-circle.active::after` pulse ring remains.)
 - `activeOrbitMode` tracks open mode; Escape and core click close it (which also wipes inner circles, clearing any `.selected`).
 
 ---
