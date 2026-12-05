@@ -128,7 +128,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 
 ### 3.4 Lightbox
 - Opens via `.project-media[data-gallery]` (delegated document click) and per-button handlers.
-- Shape: image is circular, `max-height: 74vh`, scales/fades on open.
+- Shape: image is a fixed circular size — `width: min(74vh, 92vw); height: min(74vh, 92vw)` (equal so it is a perfect circle), `object-fit: cover`, `border-radius: 50%`. Scales/fades on open.
 - Closes on Escape, close button, or backdrop click; focus returns to trigger.
 - Fallback: on image error, hide `<img>` and append `<i data-lucide="camera-off">`.
 
