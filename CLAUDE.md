@@ -20,6 +20,8 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - Prefer Lucide icons over text labels wherever possible.
 - Project nodes show icons, not text. Skills show icons. Socials show icons.
 - **Orbit satellites (work/skills/social): icons only, no text labels.** The icon language is the site's specialty — users understand by seeing the icon, not reading a label. Never add visible text under or beside satellite circles.
+- **No inline SVG.** Never hand-write `<svg>` markup in `index.html`, CSS, or JS. Icons come only from the local Lucide JS library: markup uses an empty placeholder like `<i data-lucide="camera"></i>`, then `lucide.createIcons()` renders it. (Runtime-generated Lucide SVG is fine; authoring SVG by hand is not.)
+- **No emoji.** Never use emoji as icons, bullets, status markers, decoration, or labels anywhere in the UI or content. Use Lucide icons instead.
 - Text is permitted only for: brand name, role, bio (one line), and lightbox alt text.
 - No paragraphs of body copy. No "read more" links. No article-style content.
 
@@ -62,6 +64,8 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - Test locally: `python3 -m http.server 8080`.
 
 ## What to Never Do
+- Never hand-write inline `<svg>` markup — use `<i data-lucide="name"></i>` + the local Lucide library.
+- Never use emoji anywhere (icons, bullets, labels, decoration) — use Lucide icons.
 - Never add a `<nav>` with scrollable links.
 - Never paginate or paginate-like "next page" flows.
 - Never rely on text to convey the primary message.
