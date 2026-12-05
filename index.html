@@ -364,21 +364,21 @@
             <button type="button" class="core-circle" id="core-circle" aria-label="Home"></button>
 
             <button type="button" class="node-circle node-work" data-panel="work" aria-label="Open Work projects">
-                <i data-lucide="camera"></i>
+                <i data-lucide="camera" id="sat-work-icon"></i>
                 <span class="node-dots" aria-hidden="true">
                     <span class="node-dot" style="--dot-offset: 0deg"></span>
                 </span>
             </button>
 
             <button type="button" class="node-circle node-skills" data-panel="skills" aria-label="Open Expertise and Skills">
-                <i data-lucide="graduation-cap"></i>
+                <i data-lucide="graduation-cap" id="sat-skills-icon"></i>
                 <span class="node-dots" aria-hidden="true">
                     <span class="node-dot" style="--dot-offset: 120deg"></span>
                 </span>
             </button>
 
             <button type="button" class="node-circle node-social" data-panel="social" aria-label="Open Social links">
-                <i data-lucide="external-link"></i>
+                <i data-lucide="external-link" id="sat-social-icon"></i>
                 <span class="node-dots" aria-hidden="true">
                     <span class="node-dot" style="--dot-offset: 240deg"></span>
                 </span>
@@ -424,6 +424,18 @@
             const profile = portfolioConfig.profile || {};
             const projects = portfolioConfig.projects || [];
             const skills = portfolioConfig.skills || [];
+
+            // Main-hub satellite icons (optional override from data.js; markup defaults as fallback).
+            const orbitCfg = portfolioConfig.orbit || {};
+            [
+                ['work', 'sat-work-icon'],
+                ['skills', 'sat-skills-icon'],
+                ['social', 'sat-social-icon']
+            ].forEach(([key, id]) => {
+                const el = document.getElementById(id);
+                const icon = orbitCfg[key] && orbitCfg[key].icon;
+                if (el && icon) el.setAttribute('data-lucide', icon);
+            });
 
             const imageDims = {
                 "design.webp": { w: 795, h: 782 },

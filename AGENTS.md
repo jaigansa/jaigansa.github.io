@@ -111,11 +111,13 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 ```js
 {
   profile: { name, role, bio, image, status },   // status: true=Available, false=Busy
+  orbit:   { work: { icon }, skills: { icon }, social: { icon } },  // main-hub satellite icons (lucide names)
   projects: [ { id, title, description, image } ],   // no url, no icon field
   skills:   [ { id, icon, name, detail } ],           // icon = lucide name
   links:    [ { id, icon, label, url } ]              // icon = lucide name
 }
 ```
+- `orbit.*.icon` sets the three main-hub satellite icons (`#sat-work-icon`, `#sat-skills-icon`, `#sat-social-icon`); markup keeps defaults (`camera`, `graduation-cap`, `external-link`) as fallback if omitted.
 - Project orbit falls back to `camera-off` if a project image fails to load.
 - Skills/social icons come from Lucide names (e.g. `box`, `hammer`, `code-2`).
 

@@ -8,6 +8,13 @@ const portfolioConfig = {
         status: true
     },
 
+    // Icons for the three main-hub satellites (Lucide names).
+    orbit: {
+        work:   { icon: "camera" },
+        skills: { icon: "graduation-cap" },
+        social: { icon: "external-link" }
+    },
+
     projects: [
         {
             id: "design",
