@@ -24,9 +24,3 @@ function renderIcons(el = document) {
         node.replaceWith(svgEl);
     });
 }
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => renderIcons());
-} else {
-    renderIcons();
-}
