@@ -378,7 +378,7 @@
             </button>
 
             <button type="button" class="node-circle node-social" data-panel="social" aria-label="Open Social links">
-                <i data-lucide="share-2"></i>
+                <i data-lucide="external-link"></i>
                 <span class="node-dots" aria-hidden="true">
                     <span class="node-dot" style="--dot-offset: 240deg"></span>
                 </span>
@@ -536,7 +536,7 @@
                         return `
                             <div class="work-orbit-wrap" style="--angle: ${angle}deg;">
                                 <button type="button" class="orbit-circle" data-social-url="${s.url || ''}" aria-label="${s.label || s.icon || 'Social'}" title="${s.label || s.icon || 'Social'}">
-                                    <i data-lucide="${s.icon || 'share-2'}"></i>
+                                    <i data-lucide="${s.icon || 'external-link'}"></i>
                                     <span class="orbit-dots" aria-hidden="true">
                                         <span class="orbit-dot" style="--dot-offset: ${dotOffset}deg"></span>
                                     </span>
