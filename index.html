@@ -225,6 +225,13 @@
             border-color: var(--primary);
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
         }
+        /* Mobile two-tap: first tap selects the social link, second opens it */
+        .orbit-circle.selected {
+            transform: scale(1.08);
+            background: var(--primary); color: var(--primary-inverse);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--primary), 0 14px 34px rgba(0, 0, 0, 0.18);
+        }
         .orbit-circle img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
         .orbit-circle.active::after {
             content: ''; position: absolute; inset: -3px; border-radius: 50%;
@@ -432,6 +439,8 @@
             const heroBio = document.getElementById('hero-bio');
             const statusPill = document.getElementById('status-pill');
             const statusText = document.getElementById('status-text');
+            // Touch devices get two-tap social links (select, then open).
+            const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
             if (brandName && profile.name) brandName.textContent = profile.name;
             if (brandRole && profile.role) brandRole.textContent = profile.role;
@@ -573,8 +582,18 @@
                         btn.addEventListener('mouseenter', showDetail);
                     } else if (mode === 'social') {
                         const url = btn.dataset.socialUrl || '';
-                        const openSocial = () => { if (url) window.open(url, '_blank'); };
-                        btn.addEventListener('click', openSocial);
+                        const openSocial = () => {
+                            if (url) window.open(url, '_blank', 'noopener');
+                        };
+                        btn.addEventListener('click', () => {
+                            if (!isCoarsePointer) { openSocial(); return; }
+                            // Mobile: first tap selects, second tap on the same link opens.
+                            const wasSelected = btn.classList.contains('selected');
+                            workOrbitNodes.querySelectorAll('.orbit-circle.selected').forEach(b => b.classList.remove('selected'));
+                            if (wasSelected) { openSocial(); return; }
+                            btn.classList.add('selected');
+                            if (heroBio) heroBio.textContent = `${btn.getAttribute('aria-label')} — tap again to open`;
+                        });
                         btn.addEventListener('mouseenter', () => {
                             if (heroBio) heroBio.textContent = btn.getAttribute('aria-label');
                         });
