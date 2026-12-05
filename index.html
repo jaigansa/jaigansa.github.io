@@ -592,7 +592,7 @@
                             workOrbitNodes.querySelectorAll('.orbit-circle.selected').forEach(b => b.classList.remove('selected'));
                             if (wasSelected) { openSocial(); return; }
                             btn.classList.add('selected');
-                            if (heroBio) heroBio.textContent = `${btn.getAttribute('aria-label')} — tap again to open`;
+                            if (heroBio) heroBio.textContent = btn.getAttribute('aria-label');
                         });
                         btn.addEventListener('mouseenter', () => {
                             if (heroBio) heroBio.textContent = btn.getAttribute('aria-label');
