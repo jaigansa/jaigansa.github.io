@@ -200,12 +200,12 @@
             width: 100%; height: 100%; border-radius: 50%;
             border: 1px solid var(--border-strong);
             background: var(--bg); color: var(--text);
-            overflow: hidden; display: flex; align-items: center; justify-content: center;
+            overflow: visible; display: flex; align-items: center; justify-content: center;
             cursor: pointer; padding: 0;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
             transition: transform var(--ease), background-color var(--ease), color var(--ease), border-color var(--ease), box-shadow var(--ease);
         }
-        /* Orbiting dot on every inner circle (kept inside overflow) */
+        /* Orbiting dot riding on the inner circle's border */
         .orbit-dots {
             position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
             animation: node-dots-spin 14s linear infinite;
@@ -214,7 +214,7 @@
             position: absolute; top: 50%; left: 50%;
             width: 6px; height: 6px; margin-top: -3px; margin-left: -3px;
             border-radius: 50%; background: currentColor; opacity: 0.6;
-            transform: rotate(var(--dot-offset, 0deg)) translateY(calc(var(--node-size) / 2 - 5px));
+            transform: rotate(var(--dot-offset, 0deg)) translateY(calc(var(--node-size) / 2));
         }
         .orbit-circle:hover, .orbit-circle:focus-visible, .orbit-circle.active {
             transform: scale(1.08);
@@ -222,7 +222,7 @@
             border-color: var(--primary);
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
         }
-        .orbit-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .orbit-circle img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
         .orbit-circle.active::after {
             content: ''; position: absolute; inset: -3px; border-radius: 50%;
             border: 1px solid var(--primary); opacity: 0;

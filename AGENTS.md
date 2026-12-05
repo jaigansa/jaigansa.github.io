@@ -134,7 +134,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - `.work-orbit-wrap` positions each inner circle around `.orbit-system` via `--angle` and `translate(var(--orbit-r))`.
 - Angles computed as `i * (360 / count) - 90`.
 - `pop-in` class + staggered `transitionDelay` (60ms) animates entrance.
-- Every inner `.orbit-circle` also carries an orbiting `.orbit-dots` / `.orbit-dot` (same 14s `node-dots-spin` as the satellites), inset ~5px so it stays inside the circle's `overflow: hidden`.
+- Every inner `.orbit-circle` also carries an orbiting `.orbit-dots` / `.orbit-dot` (same 14s `node-dots-spin` as the satellites), riding on the circle border (`translateY(--node-size/2)`). `.orbit-circle` uses `overflow: visible`; project images stay circular via `border-radius: 50%` on the `<img>` itself.
 - `activeOrbitMode` tracks open mode; Escape and core click close it.
 
 ---
@@ -227,7 +227,7 @@ python3 -m http.server 8080
 
 ## 6. Known Gotchas
 - **Malformed markup breaks Lucide.** A misplaced `<i data-lucide>` or missing `data-panel` can make Lucide replace the wrong element. Keep `<i>` a clean child of its button.
-- **`skill-pulse`** needs `position: relative` on `.orbit-circle` for the `::after` ring; `.orbit-circle { overflow:hidden }` can clip it — verify visually if you rely on it.
+- **`skill-pulse`** — `.orbit-circle` is now `position: relative` and `overflow: visible`, so the `::after` ring is no longer clipped. Note the keyframe only animates *to* `opacity: 0` while the base is also `opacity: 0`, so it can still be invisible — add a visible `from` state if you rely on it.
 - **Duplicate project click handlers** currently exist (per-button in `openOrbitMode` + delegated document listener). Avoid adding a third; consolidate if refactoring.
 - **`window.open(url, '_blank')`** for socials should add `noopener` (or use real `<a href>` elements) to avoid opener access.
 - **Escape/emit attribute values** (`title`, `aria-label`, `data-gallery`) when content could contain quotes. Today content is author-controlled; keep it escaped if it ever becomes dynamic.
