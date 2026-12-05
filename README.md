@@ -61,7 +61,7 @@ Add `robots.txt` and `sitemap.xml` if you host under the default `https://jaigan
     ├── images/
     │   ├── profile.jpg
     │   └── projects/     # project cover photos
-    └── lib/              # third-party libraries (lucide)
+    └── lib/              # third-party libraries (icon.js loader)
 ```
 
 ## Run Locally
