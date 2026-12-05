@@ -27,7 +27,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 
 ### 4. Architecture (Do Not Change)
 - `index.html` — single file, inline CSS, inline vanilla JS. No framework, no build step.
-- `data.js` — single config source (`portfolioConfig`). All content lives here.
+- `config.js` — single config source (`portfolioConfig`). All content lives here.
 - `assets/` — local only: Inter font, Lucide icons, project images, profile.webp.
 - No external CDNs. No npm install. No Tailwind. No React.
 
@@ -47,7 +47,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - New animations: keep under 300ms, stagger 60–120ms max.
 
 ### 7. Owner & Contact Rules
-- The topbar status pill is driven by `profile.status` in `data.js`: `true` → "Available", `false` → "Busy" (amber dot). Never hardcode the pill text.
+- The topbar status pill is driven by `profile.status` in `config.js`: `true` → "Available", `false` → "Busy" (amber dot). Never hardcode the pill text.
 - **No CV download, no resume link, no "Download CV" button anywhere.** The owner does not share a CV.
 - **No contact form.** Do not add or keep a contact form, email form, or message submission UI.
 - Contact is through direct social links only (GitHub, Signal, Email, YouTube, Instagram, Blog) from the social satellite and bottombar.
@@ -59,7 +59,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 
 ### 9. Files & Edits
 - Edit `index.html` for structure, styles, and interaction logic.
-- Edit `data.js` for all content (profile, projects, skills, links).
+- Edit `config.js` for all content (profile, projects, skills, links).
 - Do not add new HTML files. Do not create a build pipeline.
 - Test locally: `python3 -m http.server 8080`.
 

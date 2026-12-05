@@ -11,7 +11,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 ## 1. What This Is
 
 - Static portfolio deployed on GitHub Pages from `main`.
-- One page: `index.html` (structure + inline CSS + inline vanilla JS) plus `data.js` (all content).
+- One page: `index.html` (structure + inline CSS + inline vanilla JS) plus `config.js` (all content).
 - Center-core "orbit" navigation hub with three satellites: Work, Skills, Social.
 - Icons are rendered by a **local Lucide JS library** (no CDN, no build step).
 - Everything must fit in one viewport. No scrolling, ever.
@@ -43,7 +43,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 
 ### 2.4 Architecture (Do Not Change)
 - `index.html` — single file, inline CSS, inline vanilla JS. No framework, no build step.
-- `data.js` — single config source (`portfolioConfig`). All content lives here.
+- `config.js` — single config source (`portfolioConfig`). All content lives here.
 - `assets/` — local only: Lucide library, project images, `profile.webp`.
 - No external CDNs. No `npm install`. No Tailwind. No React. No bundler.
 
@@ -64,7 +64,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - See **§4 Skill: animate-css** for the animation selection workflow.
 
 ### 2.7 Owner & Contact Rules
-- The topbar status pill is driven by `profile.status` in `data.js`: `true` → "Available", `false` → "Busy" (amber dot). Never hardcode the pill text.
+- The topbar status pill is driven by `profile.status` in `config.js`: `true` → "Available", `false` → "Busy" (amber dot). Never hardcode the pill text.
 - **No CV download, no resume link, no "Download CV" button anywhere.**
 - **No contact form.** No email form or message-submission UI.
 - Contact is through direct social links only (GitHub, Signal, Email, YouTube, Instagram, Blog) from the social orbit and bottombar.
@@ -76,7 +76,7 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 
 ### 2.9 Files & Edits
 - Edit `index.html` for structure, styles, and interaction logic.
-- Edit `data.js` for all content (profile, projects, skills, links).
+- Edit `config.js` for all content (profile, projects, skills, links).
 - Do not add new HTML files. Do not create a build pipeline.
 - Test locally with `python3 -m http.server 8080` (or any static server).
 
@@ -100,14 +100,14 @@ This is a single-page, single-viewport portfolio for Jai Ganesh (Designer & Fabr
 - `<head>`: meta, theme-color (light/dark), favicon + preload of `profile.webp`, `manifest.json`.
 - `<style>`: all CSS, organized as — variables/themes → base → topbar → orbit system → satellites → orbit wraps/circles → subview (dormant) → lightbox → bottombar → reduced-motion → mobile media query.
 - `<body>`:
-  - `.topbar` — brand name/role (filled from `data.js`) + status pill.
+  - `.topbar` — brand name/role (filled from `config.js`) + status pill.
   - `main.stage` — `.orbit-system` (core + 3 satellites + `#work-orbit-nodes`) and a dormant `.stage-subview`.
   - `.orbit-system` is `position: fixed; top/left 50%; transform: translate(-50%,-50%)` — locked to the **viewport middle** so topbar/bottombar height changes (e.g. longer bio text) never move it.
   - `.bottombar` — `#hero-bio` (bio or hovered item description).
   - `.lightbox-overlay` — close button + `#lightbox-img`.
-  - Scripts: `assets/lib/lucide.min.js`, then `data.js` (`defer`), then inline JS on `DOMContentLoaded`.
+  - Scripts: `assets/lib/lucide.min.js`, then `config.js` (`defer`), then inline JS on `DOMContentLoaded`.
 
-### 3.2 `data.js` — `portfolioConfig` schema
+### 3.2 `config.js` — `portfolioConfig` schema
 ```js
 {
   profile: { name, role, bio, image, status },   // status: true=Available, false=Busy

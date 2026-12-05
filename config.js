@@ -67,7 +67,7 @@ const portfolioConfig = {
         { id: "github", icon: "code-2", label: "GitHub", url: "https://github.com/jaigansa" },
         { id: "signal", icon: "message-circle", label: "Signal", url: "https://signal.me/#u/jaiganesh.94" },
         { id: "email", icon: "mail", label: "Email", url: "mailto:jaigansa+talk@gmail.com" },
-        { id: "youtube", icon: "play-square", label: "YouTube", url: "https://www.youtube.com/@jaigansa" },
+        { id: "youtube", icon: "play-square", label: "YouTube", url: "https://www.youtube.com/channel/UCrK_g_MiA5vL8rai-nBbsJA?sub_confirmation=1" },
         { id: "instagram", icon: "focus", label: "Instagram", url: "https://www.instagram.com/jaigansa" },
         { id: "blog", icon: "rss", label: "Blog", url: "https://jaigansa.github.io/blog" }
     ]

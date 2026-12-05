@@ -5,7 +5,7 @@ A minimal, professional single-page portfolio. Zero build step, zero external CD
 ## Features
 
 - **Single page, no framework** — pure HTML5 + CSS3 + vanilla JS
-- **Data-driven** — all content lives in [data.js](data.js)
+- **Data-driven** — all content lives in [config.js](config.js)
 - **Fully local** — Lucide icons bundled in `assets/`
 - **Light & dark mode** — follows the system `prefers-color-scheme`
 - **Photo lightbox** — project galleries with keyboard navigation
@@ -19,7 +19,7 @@ A minimal, professional single-page portfolio. Zero build step, zero external CD
 
 ## Content Management
 
-Edit [data.js](data.js):
+Edit [config.js](config.js):
 
 ```js
 const portfolioConfig = {
@@ -54,7 +54,7 @@ Add `robots.txt` and `sitemap.xml` if you host under the default `https://jaigan
 
 ```
 ├── index.html            # page, inline styles & scripts
-├── data.js               # all content & config
+├── config.js               # all content & config
 ├── robots.txt
 ├── sitemap.xml
 ├── manifest.json         # PWA manifest

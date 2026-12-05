@@ -413,11 +413,11 @@
     </div>
 
     <script src="assets/lib/lucide.min.js"></script>
-    <script src="data.js" defer></script>
+    <script src="config.js" defer></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof portfolioConfig === 'undefined') {
-                console.error('portfolioConfig is not loaded. Make sure data.js is loaded first.');
+                console.error('portfolioConfig is not loaded. Make sure config.js is loaded first.');
                 return;
             }
 
@@ -425,7 +425,7 @@
             const projects = portfolioConfig.projects || [];
             const skills = portfolioConfig.skills || [];
 
-            // Main-hub satellite icons (optional override from data.js; markup defaults as fallback).
+            // Main-hub satellite icons (optional override from config.js; markup defaults as fallback).
             const orbitCfg = portfolioConfig.orbit || {};
             [
                 ['work', 'sat-work-icon'],
